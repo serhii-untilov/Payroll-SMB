@@ -3,6 +3,7 @@ import {
     BadRequestException,
     ForbiddenException,
     HttpException,
+    InternalServerErrorException,
     HttpStatus,
     Inject,
     Injectable,
@@ -44,18 +45,30 @@ export class AuthService {
     }
 
     async login(auth: AuthDto): Promise<TokensDto> {
-        const user = await this.usersService.findOne({
-            where: { email: auth.email },
-        });
-        if (!user) {
-            throw new BadRequestException('User not found');
+        try {
+            const user = await this.usersService.findOne({
+                where: { email: auth.email },
+            });
+            if (!user) {
+                throw new BadRequestException('User not found');
+            }
+            // Compare password securely
+            if (!(await bcrypt.compare(auth.password, user.passwordHash))) {
+                throw new UnauthorizedException('Password is incorrect');
+            }
+
+            const tokens = await this.getTokens(user.id, user.email, !auth.rememberMe);
+            await this.updateRefreshToken(user.id, tokens.refreshToken);
+            return tokens;
+        } catch (error) {
+            // Log the detailed error for debugging 502s in production context
+            console.error('Authentication failed during login:', error);
+            if (error instanceof HttpException) {
+                throw error; // Re-throw standard HTTP exceptions (4xx)
+            }
+            // Throw a generic Internal Server Error (500) for unexpected failures
+            throw new InternalServerErrorException('Login failed due to internal system error.');
         }
-        if (!(await bcrypt.compare(auth.password, user.passwordHash))) {
-            throw new UnauthorizedException('Password is incorrect');
-        }
-        const tokens = await this.getTokens(user.id, user.email, !auth.rememberMe);
-        await this.updateRefreshToken(user.id, tokens.refreshToken);
-        return tokens;
     }
 
     async logout(userId: string): Promise<null> {
