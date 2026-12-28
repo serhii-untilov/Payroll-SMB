@@ -1,5 +1,5 @@
 import { capitalizeFirstChar } from '@/utils/capitalizeFirstChar';
-import { User } from '@repo/openapi';
+import { PublicUserDataDto as User } from '@repo/openapi';
 import { useMemo } from 'react';
 
 export function useUserName(user: User | undefined) {

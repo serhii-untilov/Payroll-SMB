@@ -87,7 +87,7 @@ export class DepartmentService extends BaseUserAccess {
         const [rows, total] = await qb.getManyAndCount();
 
         return {
-            items: rows.map(this.mapper.toListItemDto),
+            items: rows.map((row) => this.mapper.toListItemDto(row)),
             page: { page, limit, total },
         };
     }
@@ -100,7 +100,7 @@ export class DepartmentService extends BaseUserAccess {
             .innerJoin('c.users', 'u')
             .leftJoinAndSelect('d.parentDepartment', 'pd')
             .where('d.id = :id', { id })
-            .andWhere('u.id = :userId', { userId })
+            .andWhere('u.userId = :userId', { userId })
             .getOneOrFail();
         return this.mapper.toReadDto(department);
     }

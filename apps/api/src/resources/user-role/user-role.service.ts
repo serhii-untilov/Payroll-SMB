@@ -6,6 +6,7 @@ import { IsNull, Repository } from 'typeorm';
 import { BaseUserAccess } from '../common/base/user-access.abstract';
 import { IUserAccessService } from '../common/base/user-access.interface';
 import { CreateUserRoleDto } from './dto/create-user-role.dto';
+import { FindAllUserRoleDto } from './dto/find-all-user-role.dto';
 import { UpdateUserRoleDto } from './dto/update-user-role.dto';
 import { UserRole } from './entities/user-role.entity';
 
@@ -42,9 +43,13 @@ export class UserRoleService extends BaseUserAccess {
         await this.repository.update({ id, version }, { deletedUserId: null, deletedDate: null });
     }
 
-    async findAll(userId: string): Promise<UserRole[]> {
+    async findAll(userId: string, params?: FindAllUserRoleDto): Promise<UserRole[]> {
         await this.requireAccessOrFail(userId, Action.Read);
-        return await this.repository.find({ where: { userId } });
+        return await this.repository.find({
+            where: { userId },
+            relations: { company: !!params?.relations, role: !!params?.relations },
+            withDeleted: !!params?.withDeleted,
+        });
     }
 
     async findOne(userId: string, id: string): Promise<UserRole> {

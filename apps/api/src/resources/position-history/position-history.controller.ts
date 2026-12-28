@@ -11,6 +11,7 @@ import {
     ParseIntPipe,
     Patch,
     Post,
+    Query,
     Req,
     UseGuards,
 } from '@nestjs/common';
@@ -27,6 +28,7 @@ import { deepTransformToShortDate } from '@repo/shared';
 import { Request } from 'express';
 import { CreatePositionHistoryDto } from './dto/create-position-history.dto';
 import { FindAllPositionHistoryDto } from './dto/find-all-position-history.dto';
+import { FindOnePositionHistoryDto } from './dto/find-one-position-history.dto';
 import { UpdatePositionHistoryDto } from './dto/update-position-history.dto';
 import { PositionHistory } from './entities/position-history.entity';
 import { PositionHistoryService } from './position-history.service';
@@ -82,9 +84,13 @@ export class PositionHistoryController {
     @ApiOkResponse({ description: 'The found record', type: PositionHistory })
     @ApiNotFoundResponse({ description: 'Record not found' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
-    async findOne(@Req() req: Request, @Param('id') id: string): Promise<PositionHistory> {
+    async findOne(
+        @Req() req: Request,
+        @Param('id') id: string,
+        @Query() params?: FindOnePositionHistoryDto,
+    ): Promise<PositionHistory> {
         const userId = getUserId(req);
-        return await this.service.findOne(userId, id);
+        return await this.service.findOne(userId, id, params);
     }
 
     @Patch(':id/:version')
@@ -95,7 +101,7 @@ export class PositionHistoryController {
     @ApiNotFoundResponse({ description: 'Not found' })
     async update(
         @Req() req: Request,
-        @Param('id', ParseIntPipe) id: string,
+        @Param('id') id: string,
         @Param('version', ParseIntPipe) version: number,
         @Body() payload: UpdatePositionHistoryDto,
     ): Promise<PositionHistory> {
@@ -114,7 +120,7 @@ export class PositionHistoryController {
     @ApiNotFoundResponse({ description: 'Not found' })
     async remove(
         @Req() req: Request,
-        @Param('id', ParseIntPipe) id: string,
+        @Param('id') id: string,
         @Param('version', ParseIntPipe) version: number,
     ): Promise<PositionHistory> {
         const userId = getUserId(req);

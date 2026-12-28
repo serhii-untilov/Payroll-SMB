@@ -83,13 +83,13 @@ export class PayrollsController {
     @ApiForbiddenResponse({ description: 'Forbidden' })
     async findOne(
         @Req() req: Request,
-        @Param('id', ParseIntPipe) id: string,
-        @Query('relations', ParseBoolPipe) relations: boolean,
+        @Param('id') id: string,
+        @Query('relations', new ParseBoolPipe({ optional: true })) relations?: boolean,
     ): Promise<Payroll> {
         const userId = getUserId(req);
         const companyId = await this.service.getCompanyId(id);
         await this.service.requireAccessOrFail(userId, Action.Read, { companyId });
-        return await this.service.findOne(id, relations);
+        return await this.service.findOne(id, !!relations);
     }
 
     @Patch(':id/:version')
@@ -100,7 +100,7 @@ export class PayrollsController {
     @ApiNotFoundResponse({ description: 'Not found' })
     async update(
         @Req() req: Request,
-        @Param('id', ParseIntPipe) id: string,
+        @Param('id') id: string,
         @Param('version', ParseIntPipe) version: number,
         @Body() payload: UpdatePayrollDto,
     ): Promise<Payroll> {
@@ -116,7 +116,7 @@ export class PayrollsController {
     @ApiNotFoundResponse({ description: 'Not found' })
     async remove(
         @Req() req: Request,
-        @Param('id', ParseIntPipe) id: string,
+        @Param('id') id: string,
         @Param('version', ParseIntPipe) version: number,
     ): Promise<Payroll> {
         const userId = getUserId(req);

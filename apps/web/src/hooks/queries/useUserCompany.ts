@@ -3,12 +3,19 @@ import { Resource, UserRole as UserCompany } from '@repo/openapi';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import useInvalidateQueries from '../useInvalidateQueries';
 
-const useGetUserCompanyList = (params: Record<string, unknown>) => {
+type UserCompanyListParams = {
+    userId?: string;
+    relations?: boolean;
+    withDeleted?: boolean;
+};
+
+const useGetUserCompanyList = (params: UserCompanyListParams) => {
     return useQuery<UserCompany[], Error>({
         queryKey: [Resource.Company, params],
         queryFn: async () =>
-            (await api.userRoleFindAll(params)).data.sort((a: UserCompany, b: UserCompany) =>
-                (a.company?.name || '').toUpperCase().localeCompare((b.company?.name || '').toUpperCase()),
+            (await api.userRoleFindAll(params.userId, params.relations, params.withDeleted)).data.sort(
+                (a: UserCompany, b: UserCompany) =>
+                    (a.company?.name || '').toUpperCase().localeCompare((b.company?.name || '').toUpperCase()),
             ),
         enabled: !!params.userId,
     });
@@ -22,7 +29,9 @@ type VersionedUserCompany = {
 const useRemoveUserCompany = () => {
     const { invalidateQueries } = useInvalidateQueries();
     return useMutation({
-        mutationFn: async ({ id, version }: VersionedUserCompany) => (await api.userRoleRemove(id, version)).data,
+        mutationFn: async ({ id, version }: VersionedUserCompany): Promise<void> => {
+            await api.userRoleRemove(id, version);
+        },
         onSuccess: () => {
             invalidateQueries([Resource.Company]);
         },
@@ -32,7 +41,9 @@ const useRemoveUserCompany = () => {
 const useRestoreUserCompany = () => {
     const { invalidateQueries } = useInvalidateQueries();
     return useMutation({
-        mutationFn: async ({ id, version }: VersionedUserCompany) => (await api.userRoleRestore(id, version)).data,
+        mutationFn: async ({ id, version }: VersionedUserCompany): Promise<void> => {
+            await api.userRoleRestore(id, version);
+        },
         onSuccess: () => {
             invalidateQueries([Resource.Company]);
         },

@@ -1,4 +1,4 @@
-import { CompanyEntity as Company } from '@repo/openapi';
+import { CompanyReadDto as Company } from '@repo/openapi';
 import AccountsList from './AccountList';
 
 type AccountsTabProps = {

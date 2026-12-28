@@ -2,7 +2,7 @@ import CompanyName from '@/components/CompanyName';
 import CurrentPayPeriod from '@/components/CurrentPayPeriod';
 import PayPeriodTotalExpenses from '@/components/PayPeriodTotalExpenses';
 import PayrollCalcDate from '@/components/PayrollCalcDate';
-import { CompanyEntity as Company, PayPeriod } from '@repo/openapi';
+import { CompanyReadDto as Company, PayPeriod } from '@repo/openapi';
 import { Grid } from '@mui/material';
 
 const CompanySummary = ({ company, payPeriod }: { company: Company; payPeriod?: PayPeriod }) => {

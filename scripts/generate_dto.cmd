@@ -9,4 +9,4 @@ npm --workspace=@repo/api run codegen
 
 npx openapi-generator-cli generate -i ./apps/api/swagger.json -o ./packages/openapi/src \
     -g typescript-axios \
-    --type-mappings=DateTime=Date
+    --type-mappings=DateTime=Date,date=Date

@@ -34,6 +34,7 @@ export class RoleController {
     }
 
     @Get()
+    @UseGuards(AccessTokenGuard)
     @ApiOkResponse({
         description: 'The found records',
         schema: { type: 'array', items: { $ref: getSchemaPath(Role) } },
@@ -44,9 +45,10 @@ export class RoleController {
     }
 
     @Get(':id')
+    @UseGuards(AccessTokenGuard)
     @ApiOkResponse({ description: 'The found record', type: Role })
     @ApiNotFoundResponse({ description: 'Record not found' })
-    async findOne(@Req() req: Request, @Param('id', ParseIntPipe) id: string): Promise<Role> {
+    async findOne(@Req() req: Request, @Param('id') id: string): Promise<Role> {
         const userId = getUserId(req);
         return await this.service.findOne(userId, id);
     }
@@ -54,12 +56,12 @@ export class RoleController {
     @Patch(':id/:version')
     @UseGuards(AccessTokenGuard)
     @ApiOperation({ summary: 'Update a role' })
-    @ApiOkResponse({ description: 'The updated record', type: Role })
+    @ApiOkResponse({ description: 'The record has been successfully updated' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
     async update(
         @Req() req: Request,
-        @Param('id', ParseIntPipe) id: string,
+        @Param('id') id: string,
         @Param('version', ParseIntPipe) version: number,
         @Body() payload: UpdateRoleDto,
     ): Promise<void> {
@@ -70,12 +72,12 @@ export class RoleController {
     @Delete(':id/:version')
     @UseGuards(AccessTokenGuard)
     @ApiOperation({ summary: 'Soft delete a role' })
-    @ApiOkResponse({ description: 'The record has been successfully deleted', type: Role })
+    @ApiOkResponse({ description: 'The record has been successfully deleted' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
     async remove(
         @Req() req: Request,
-        @Param('id', ParseIntPipe) id: string,
+        @Param('id') id: string,
         @Param('version', ParseIntPipe) version: number,
     ): Promise<void> {
         const userId = getUserId(req);
@@ -85,7 +87,7 @@ export class RoleController {
     @Post(':id/restore/:version')
     @UseGuards(AccessTokenGuard)
     @ApiOperation({ summary: 'Restore a role' })
-    @ApiOkResponse({ description: 'The record has been successfully restored', type: Role })
+    @ApiOkResponse({ description: 'The record has been successfully restored' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
     async restore(

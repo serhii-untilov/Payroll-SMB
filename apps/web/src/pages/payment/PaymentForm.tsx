@@ -3,7 +3,7 @@ import PageTitle from '@/components/layout/PageTitle';
 import { TabsContainer } from '@/components/layout/TabsContainer';
 import TotalSumChip from '@/components/TotalSumChip';
 import { Box } from '@mui/material';
-import { CompanyEntity as Company, Payment, PayPeriod } from '@repo/openapi';
+import { CompanyReadDto as Company, Payment, PayPeriod } from '@repo/openapi';
 import usePaymentForm from './PaymentForm.hooks';
 
 export interface PaymentFormProps {

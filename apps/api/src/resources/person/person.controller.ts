@@ -5,12 +5,13 @@ import {
     Controller,
     Delete,
     Get,
+    HttpCode,
+    HttpStatus,
     Inject,
     Param,
     ParseIntPipe,
     Patch,
     Post,
-    Query,
     Req,
     UseGuards,
     forwardRef,
@@ -58,29 +59,33 @@ export class PersonController {
         return { id };
     }
 
-    @Patch(':id')
+    @Patch(':id/:version')
     @UseGuards(AccessTokenGuard)
     @ApiOperation({ summary: 'Update a Person record' })
-    @ApiOkResponse({ description: 'The updated record' })
+    @ApiOkResponse({ description: 'The record has been successfully updated' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
     async update(
         @Req() req: Request,
         @Param('id') id: string,
-        @Query('version', ParseIntPipe) version: number,
+        @Param('version', ParseIntPipe) version: number,
         @Body() dto: UpdatePersonDto,
-    ) {
+    ): Promise<void> {
         const userId = getUserId(req);
         await this.service.update(userId, id, version, deepTransformToShortDate(dto));
     }
 
-    @Delete(':id')
+    @Delete(':id/:version')
     @UseGuards(AccessTokenGuard)
     @ApiOperation({ summary: 'Soft delete a Person record' })
     @ApiOkResponse({ description: 'The record has been successfully deleted' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
-    async remove(@Req() req: Request, @Param('id') id: string, @Query('version', ParseIntPipe) version: number) {
+    async remove(
+        @Req() req: Request,
+        @Param('id') id: string,
+        @Param('version', ParseIntPipe) version: number,
+    ): Promise<void> {
         const userId = getUserId(req);
         await this.service.remove(userId, id, version);
     }
@@ -88,10 +93,14 @@ export class PersonController {
     @Post(':id/restore/:version')
     @UseGuards(AccessTokenGuard)
     @ApiOperation({ summary: 'Restore a Person record' })
-    @ApiOkResponse({ description: 'The restored record' })
+    @ApiOkResponse({ description: 'The record has been successfully restored' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
-    async restore(@Req() req: Request, @Param('id') id: string, @Param('version', ParseIntPipe) version: number) {
+    async restore(
+        @Req() req: Request,
+        @Param('id') id: string,
+        @Param('version', ParseIntPipe) version: number,
+    ): Promise<void> {
         const userId = getUserId(req);
         await this.service.restore(userId, id, version);
     }
@@ -106,11 +115,12 @@ export class PersonController {
         return await this.service.findOne(userId, id);
     }
 
-    @Get()
+    @Post('list')
     @UseGuards(AccessTokenGuard)
+    @HttpCode(HttpStatus.OK)
     @ApiOkResponse({ description: 'The found records', type: ListPersonsDto })
     @ApiForbiddenResponse({ description: 'Forbidden' })
-    async findAll(@Req() req: Request, @Query() query: ListPersonsQueryDto): Promise<ListPersonsDto> {
+    async findAll(@Req() req: Request, @Body() query: ListPersonsQueryDto): Promise<ListPersonsDto> {
         const userId = getUserId(req);
         return this.service.findAll(userId, query);
     }

@@ -12,6 +12,7 @@ import {
     ParseIntPipe,
     Patch,
     Post,
+    Query,
     Req,
     UseGuards,
 } from '@nestjs/common';
@@ -25,7 +26,9 @@ import {
     getSchemaPath,
 } from '@nestjs/swagger';
 import { Request } from 'express';
+import { IdDto } from '../common/dto/id.dto';
 import { CreateUserRoleDto } from './dto/create-user-role.dto';
+import { FindAllUserRoleDto } from './dto/find-all-user-role.dto';
 import { UpdateUserRoleDto } from './dto/update-user-role.dto';
 import { UserRole } from './entities/user-role.entity';
 import { UserRoleService } from './user-role.service';
@@ -40,11 +43,12 @@ export class UserRoleController {
     @ApiOperation({ summary: 'Create a user role' })
     @ApiCreatedResponse({
         description: 'The record has been successfully created',
-        type: UserRole,
+        type: IdDto,
     })
-    async create(@Req() req: Request, @Body() dto: CreateUserRoleDto): Promise<string> {
+    async create(@Req() req: Request, @Body() dto: CreateUserRoleDto): Promise<IdDto> {
         const userId = getUserId(req);
-        return await this.service.create(userId, dto);
+        const id = await this.service.create(userId, dto);
+        return { id };
     }
 
     @Get()
@@ -55,9 +59,16 @@ export class UserRoleController {
         schema: { type: 'array', items: { $ref: getSchemaPath(UserRole) } },
     })
     @ApiForbiddenResponse({ description: 'Forbidden' })
-    async findAll(@Req() req: Request): Promise<UserRole[]> {
+    async findAll(@Req() req: Request, @Query() params?: FindAllUserRoleDto): Promise<UserRole[]> {
         const userId = getUserId(req);
-        return await this.service.findAll(userId);
+        return await this.service.findAll(userId, params);
+    }
+
+    @Get('has-global-role/:roleType')
+    @UseGuards(AccessTokenGuard)
+    async hasGlobalRole(@Req() req: Request, @Param('roleType') roleType: RoleType): Promise<boolean> {
+        const userId = getUserId(req);
+        return await this.service.hasGlobalRole(userId, roleType);
     }
 
     @Get(':id')
@@ -74,7 +85,7 @@ export class UserRoleController {
     @Patch(':id/:version')
     @UseGuards(AccessTokenGuard)
     @ApiOperation({ summary: 'Update a user role' })
-    @ApiOkResponse({ description: 'The updated record', type: UserRole })
+    @ApiOkResponse({ description: 'The record has been successfully updated' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
     async update(
@@ -90,7 +101,7 @@ export class UserRoleController {
     @Delete(':id/:version')
     @UseGuards(AccessTokenGuard)
     @ApiOperation({ summary: 'Soft delete a user role' })
-    @ApiOkResponse({ description: 'The record has been successfully deleted', type: UserRole })
+    @ApiOkResponse({ description: 'The record has been successfully deleted' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
     async remove(
@@ -106,7 +117,7 @@ export class UserRoleController {
     @UseGuards(AccessTokenGuard)
     @HttpCode(HttpStatus.OK)
     @ApiOperation({ summary: 'Restore a user role' })
-    @ApiOkResponse({ description: 'The record has been successfully restored', type: UserRole })
+    @ApiOkResponse({ description: 'The record has been successfully restored' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
     async restore(
@@ -116,10 +127,5 @@ export class UserRoleController {
     ): Promise<void> {
         const userId = getUserId(req);
         await this.service.restore(userId, id, version);
-    }
-
-    @Get('has-global-role/:roleType')
-    async hasGlobalRole(@Param('userId') userId: string, @Param('roleType') roleType: RoleType): Promise<boolean> {
-        return await this.service.hasGlobalRole(userId, roleType);
     }
 }

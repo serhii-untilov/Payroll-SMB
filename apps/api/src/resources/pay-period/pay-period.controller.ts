@@ -11,6 +11,7 @@ import {
     ParseIntPipe,
     Patch,
     Post,
+    Query,
     Req,
     UseGuards,
 } from '@nestjs/common';
@@ -29,6 +30,7 @@ import { ClosePayPeriodDto } from './dto/close-pay-period.dto';
 import { CreatePayPeriodDto } from './dto/create-pay-period.dto';
 import { FindAllPayPeriodDto } from './dto/find-all-pay-period.dto';
 import { FindCurrentPayPeriodDto } from './dto/find-current-pay-period.dto';
+import { FindOnePayPeriodDto } from './dto/find-one-pay-period.dto';
 import { OpenPayPeriodDto } from './dto/open-pay-period.dto';
 import { UpdatePayPeriodDto } from './dto/update-pay-period.dto';
 import { PayPeriod } from './entities/pay-period.entity';
@@ -81,15 +83,15 @@ export class PayPeriodController {
     @ApiOkResponse({ description: 'The found record', type: PayPeriod })
     @ApiNotFoundResponse({ description: 'Record not found' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
-    async findOne(@Req() req: Request, @Param('id') id: string) {
+    async findOne(@Req() req: Request, @Param('id') id: string, @Query() params?: FindOnePayPeriodDto) {
         const userId = getUserId(req);
-        return await this.service.findOne(userId, id);
+        return await this.service.findOne(userId, id, params);
     }
 
     @Patch(':id/:version')
     @UseGuards(AccessTokenGuard)
     @ApiOperation({ summary: 'Update a Pay Period record' })
-    @ApiOkResponse({ description: 'The updated record', type: PayPeriod })
+    @ApiOkResponse({ description: 'The record has been successfully updated' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
     async update(
@@ -97,20 +99,24 @@ export class PayPeriodController {
         @Param('id') id: string,
         @Param('version', ParseIntPipe) version: number,
         @Body() payload: UpdatePayPeriodDto,
-    ) {
+    ): Promise<void> {
         const userId = getUserId(req);
-        return await this.service.update(userId, id, version, deepTransformToShortDate(payload));
+        await this.service.update(userId, id, version, deepTransformToShortDate(payload));
     }
 
     @Delete(':id/:version')
     @UseGuards(AccessTokenGuard)
     @ApiOperation({ summary: 'Soft delete a Pay Period record' })
-    @ApiOkResponse({ description: 'The record has been successfully deleted', type: PayPeriod })
+    @ApiOkResponse({ description: 'The record has been successfully deleted' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
-    async remove(@Req() req: Request, @Param('id') id: string, @Param('version', ParseIntPipe) version: number) {
+    async remove(
+        @Req() req: Request,
+        @Param('id') id: string,
+        @Param('version', ParseIntPipe) version: number,
+    ): Promise<void> {
         const userId = getUserId(req);
-        return await this.service.remove(userId, id, version);
+        await this.service.remove(userId, id, version);
     }
 
     @Post('close/:id/:version')

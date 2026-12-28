@@ -1,4 +1,4 @@
-import { Controller, Get, Param, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Param } from '@nestjs/common';
 import { ApiForbiddenResponse, ApiNotFoundResponse, ApiOkResponse, getSchemaPath } from '@nestjs/swagger';
 import { AccountingService } from './accounting.service';
 import { Accounting } from './entities/accounting.entity';
@@ -21,7 +21,7 @@ export class AccountingController {
     @ApiOkResponse({ description: 'The found record', type: Accounting })
     @ApiNotFoundResponse({ description: 'Record not found' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
-    async findOne(@Param('id', ParseIntPipe) id: string): Promise<Accounting> {
+    async findOne(@Param('id') id: string): Promise<Accounting> {
         return await this.accountingService.findOne(id);
     }
 }

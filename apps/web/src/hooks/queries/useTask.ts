@@ -1,7 +1,11 @@
 import { api } from '@/api';
-import { CreateTaskDto, FindAllTaskDto, FindOneTaskDto, Resource, Task, UpdateTaskDto } from '@repo/openapi';
+import { CreateTaskDto, FindAllTaskDto, Resource, Task, UpdateTaskDto } from '@repo/openapi';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import useInvalidateQueries from '../useInvalidateQueries';
+
+type FindOneTaskParams = {
+    relations?: boolean;
+};
 
 const useGetTaskList = (params: FindAllTaskDto) => {
     return useQuery<Task[], Error>({
@@ -10,10 +14,10 @@ const useGetTaskList = (params: FindAllTaskDto) => {
     });
 };
 
-const useGetTask = (taskId: string, params?: FindOneTaskDto) => {
+const useGetTask = (taskId: string, params?: FindOneTaskParams) => {
     return useQuery<Task, Error>({
         queryKey: [Resource.Task, { taskId, params }],
-        queryFn: async () => (await api.tasksFindOne(taskId, params ?? {})).data,
+        queryFn: async () => (await api.tasksFindOne(taskId, params?.relations)).data,
         enabled: !!taskId,
     });
 };

@@ -3,11 +3,11 @@ import { Type } from 'class-transformer';
 import { IsDate, IsNumberString, IsOptional, IsString } from 'class-validator';
 
 export class CreateDepartmentDto {
-    @ApiProperty()
+    @ApiProperty({ type: String })
     @IsString()
     name: string;
 
-    @ApiProperty()
+    @ApiProperty({ type: String })
     @IsNumberString()
     companyId: string;
 
@@ -23,7 +23,7 @@ export class CreateDepartmentDto {
     @IsDate()
     dateTo?: Date;
 
-    @ApiPropertyOptional()
+    @ApiPropertyOptional({ type: String, nullable: true })
     @IsNumberString()
     @IsOptional()
     parentDepartmentId?: string | null;

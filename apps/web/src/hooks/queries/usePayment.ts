@@ -11,10 +11,15 @@ import {
 import { useMutation, useQuery } from '@tanstack/react-query';
 import useInvalidateQueries from '../useInvalidateQueries';
 
-const useGetPayment = (paymentId: string, params?: Record<string, unknown>) => {
+type FindOnePaymentParams = {
+    relations?: boolean;
+    withDeleted?: boolean;
+};
+
+const useGetPayment = (paymentId: string, params?: FindOnePaymentParams) => {
     return useQuery<Payment, Error>({
         queryKey: [Resource.Payment, { paymentId, ...params }],
-        queryFn: async () => (await api.paymentsFindOne(paymentId, params ?? {})).data,
+        queryFn: async () => (await api.paymentsFindOne(paymentId, params?.relations, params?.withDeleted)).data,
         enabled: !!paymentId,
     });
 };

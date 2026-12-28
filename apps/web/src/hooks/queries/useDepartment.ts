@@ -1,28 +1,36 @@
 import { api } from '@/api';
 import {
     CreateDepartmentDto,
-    DepartmentEntity as Department,
+    DepartmentListItemDto,
+    DepartmentReadDto,
+    IdDto,
     Resource,
     UpdateDepartmentDto,
 } from '@repo/openapi';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import useInvalidateQueries from '../useInvalidateQueries';
 
-const useGetDepartment = (id: string, options?: Record<string, unknown>) => {
-    return useQuery<Department, Error>({
-        queryKey: [Resource.Department, { id, ...options }],
-        queryFn: async () => (await api.departmentFindOne(id, options ?? {})).data,
+const useGetDepartment = (id: string) => {
+    return useQuery<DepartmentReadDto, Error>({
+        queryKey: [Resource.Department, { id }],
+        queryFn: async () => (await api.departmentFindOne(id)).data,
         enabled: !!id,
     });
 };
 
-const useGetDepartmentList = (params: Record<string, unknown>) => {
-    return useQuery<Department[], Error>({
+type DepartmentListParams = {
+    companyId: string;
+};
+
+const useGetDepartmentList = (params: DepartmentListParams) => {
+    return useQuery<DepartmentListItemDto[], Error>({
         queryKey: [Resource.Department, params],
         queryFn: async () => {
-            return (await api.departmentFindAll(params)).data.items.sort((a, b) =>
-                a.name.toUpperCase().localeCompare(b.name.toUpperCase()),
-            ) as unknown as Department[];
+            const response = await api.departmentFindAll({
+                filters: { companyId: [params.companyId] },
+                page: { page: 1, limit: 100 },
+            });
+            return response.data.items.sort((a, b) => a.name.toUpperCase().localeCompare(b.name.toUpperCase()));
         },
         enabled: !!params.companyId,
     });
@@ -31,7 +39,7 @@ const useGetDepartmentList = (params: Record<string, unknown>) => {
 const useCreateDepartment = () => {
     const { invalidateQueries } = useInvalidateQueries();
     return useMutation({
-        mutationFn: async (dto: CreateDepartmentDto): Promise<Department> => (await api.departmentCreate(dto)).data,
+        mutationFn: async (dto: CreateDepartmentDto): Promise<IdDto> => (await api.departmentCreate(dto)).data,
         onSuccess: () => {
             invalidateQueries([Resource.Department, Resource.Task]);
         },
@@ -47,8 +55,9 @@ type UpdateDepartment = {
 const useUpdateDepartment = () => {
     const { invalidateQueries } = useInvalidateQueries();
     return useMutation({
-        mutationFn: async ({ id, version, dto }: UpdateDepartment): Promise<Department> =>
-            (await api.departmentUpdate(id, version, dto)).data,
+        mutationFn: async ({ id, version, dto }: UpdateDepartment): Promise<void> => {
+            await api.departmentUpdate(id, version, dto);
+        },
         onSuccess: () => {
             invalidateQueries([Resource.Department]);
         },
@@ -63,7 +72,9 @@ type RemoveDepartment = {
 const useRemoveDepartment = () => {
     const { invalidateQueries } = useInvalidateQueries();
     return useMutation({
-        mutationFn: async ({ id, version }: RemoveDepartment) => (await api.departmentRemove(id, version)).data,
+        mutationFn: async ({ id, version }: RemoveDepartment): Promise<void> => {
+            await api.departmentRemove(id, version);
+        },
         onSuccess: () => {
             invalidateQueries([Resource.Department, Resource.Task]);
         },

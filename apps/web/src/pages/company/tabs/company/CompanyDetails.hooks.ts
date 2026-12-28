@@ -1,3 +1,4 @@
+import { api } from '@/api';
 import useLocale from '@/hooks/context/useLocale';
 import { useCreateCompany, useUpdateCompany } from '@/hooks/queries/useCompany';
 import useDefaultAccountingId from '@/hooks/useDefaultAccountingId';
@@ -47,13 +48,16 @@ export default function useCompanyDetails(props: CompanyDetailsProps) {
     const save = useCallback(
         async (data: FormType) => {
             const dirtyValues = getDirtyValues(dirtyFields, data);
-            return company?.id
-                ? await updateCompany.mutateAsync({
-                      id: company.id,
-                      version: company.version,
-                      dto: dirtyValues as UpdateCompanyDto,
-                  })
-                : await createCompany.mutateAsync(data as unknown as CreateCompanyDto);
+            if (company?.id) {
+                await updateCompany.mutateAsync({
+                    id: company.id,
+                    version: company.version,
+                    dto: dirtyValues as UpdateCompanyDto,
+                });
+                return (await api.companyFindOne(company.id)).data;
+            }
+            const { id } = await createCompany.mutateAsync(data as unknown as CreateCompanyDto);
+            return (await api.companyFindOne(id)).data;
         },
         [company, createCompany, dirtyFields, updateCompany],
     );
@@ -68,7 +72,6 @@ export default function useCompanyDetails(props: CompanyDetailsProps) {
                 if (!currentCompany || currentCompany.id === response.id) {
                     dispatch(setCompany(response));
                 }
-                if (setCompanyId) setCompanyId(response?.id);
             } catch (e: unknown) {
                 snackbarError(e as AppMessage);
             }

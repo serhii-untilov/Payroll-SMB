@@ -7,10 +7,7 @@ import { IUserAccessService } from '../common/base/user-access.interface';
 @Module({
     imports: [forwardRef(() => UserRoleModule)],
     controllers: [UserAccessController],
-    providers: [
-        UserAccessService,
-        { provide: IUserAccessService, useExisting: UserAccessService },
-    ],
+    providers: [UserAccessService, { provide: IUserAccessService, useExisting: UserAccessService }],
     exports: [UserAccessService, IUserAccessService],
 })
 export class UserAccessModule {}

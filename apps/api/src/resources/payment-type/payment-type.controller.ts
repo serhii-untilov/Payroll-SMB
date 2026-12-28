@@ -25,6 +25,7 @@ import {
     getSchemaPath,
 } from '@nestjs/swagger';
 import { Request } from 'express';
+import { IdDto } from '../common/dto/id.dto';
 import { CreatePaymentTypeDto } from './dto/create-payment-type.dto';
 import { FindAllPaymentTypeDto } from './dto/find-all-payment-type.dto';
 import { UpdatePaymentTypeDto } from './dto/update-payment-type.dto';
@@ -40,12 +41,13 @@ export class PaymentTypeController {
     @ApiOperation({ summary: 'Create a Payment Type record' })
     @ApiCreatedResponse({
         description: 'The record has been successfully created',
-        type: PaymentType,
+        type: IdDto,
     })
     @ApiForbiddenResponse({ description: 'Forbidden' })
-    async create(@Req() req: Request, @Body() payload: CreatePaymentTypeDto) {
+    async create(@Req() req: Request, @Body() payload: CreatePaymentTypeDto): Promise<IdDto> {
         const userId = getUserId(req);
-        return await this.service.create(userId, payload);
+        const id = await this.service.create(userId, payload);
+        return { id };
     }
 
     @Post('list')
@@ -73,7 +75,7 @@ export class PaymentTypeController {
     @Patch(':id/:version')
     @UseGuards(AccessTokenGuard)
     @ApiOperation({ summary: 'Update a Payment Type record' })
-    @ApiOkResponse({ description: 'The updated record', type: PaymentType })
+    @ApiOkResponse({ description: 'The record has been successfully updated' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
     async update(
@@ -81,19 +83,23 @@ export class PaymentTypeController {
         @Param('id') id: string,
         @Param('version', ParseIntPipe) version: number,
         @Body() updatePaymentTypeDto: UpdatePaymentTypeDto,
-    ) {
+    ): Promise<void> {
         const userId = getUserId(req);
-        return await this.service.update(userId, id, version, updatePaymentTypeDto);
+        await this.service.update(userId, id, version, updatePaymentTypeDto);
     }
 
     @Delete(':id/:version')
     @UseGuards(AccessTokenGuard)
     @ApiOperation({ summary: 'Soft delete a Payment Type record' })
-    @ApiOkResponse({ description: 'The record has been successfully deleted', type: PaymentType })
+    @ApiOkResponse({ description: 'The record has been successfully deleted' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
-    async remove(@Req() req: Request, @Param('id') id: string, @Param('version', ParseIntPipe) version: number) {
+    async remove(
+        @Req() req: Request,
+        @Param('id') id: string,
+        @Param('version', ParseIntPipe) version: number,
+    ): Promise<void> {
         const userId = getUserId(req);
-        return await this.service.remove(userId, id, version);
+        await this.service.remove(userId, id, version);
     }
 }

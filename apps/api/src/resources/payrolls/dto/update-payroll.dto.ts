@@ -1,18 +1,4 @@
-import { OmitType, PartialType } from '@nestjs/swagger';
-import { Payroll } from './../entities/payroll.entity';
+import { PartialType } from '@nestjs/swagger';
+import { CreatePayrollDto } from './create-payroll.dto';
 
-export class UpdatePayrollDto extends PartialType(
-    OmitType(Payroll, [
-        'id',
-        'position',
-        'paymentType',
-        'transform',
-        'version',
-        'createdDate',
-        'createdUserId',
-        'updatedDate',
-        'updatedUserId',
-        'deletedDate',
-        'deletedUserId',
-    ]),
-) {}
+export class UpdatePayrollDto extends PartialType(CreatePayrollDto) {}

@@ -63,7 +63,7 @@ const useJobForm = (props: JobFormProps) => {
         [props],
     );
 
-    const formData_PositionHistory = useCallback((data: FormType): CreatePositionHistoryDto => {
+    const formData_PositionHistory = useCallback((data: FormType): Omit<CreatePositionHistoryDto, 'positionId'> => {
         const { departmentId, jobId, workTimeNormId, paymentTypeId, wage, rate } = data;
         return {
             departmentId,

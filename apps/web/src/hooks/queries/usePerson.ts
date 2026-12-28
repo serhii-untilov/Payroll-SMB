@@ -15,8 +15,10 @@ const useGetPersonList = () => {
     return useQuery<PersonListItemDto[], Error>({
         queryKey: [Resource.Person],
         queryFn: async () => {
-            return (await api.personFindAll()).data.items?.sort((a: PersonListItemDto, b: PersonListItemDto) =>
-                a.fullName?.toUpperCase().localeCompare(b.fullName?.toUpperCase() ?? '') ?? 0,
+            const response = await api.personFindAll({ page: { page: 1, limit: 100 } });
+            return response.data.items?.sort(
+                (a: PersonListItemDto, b: PersonListItemDto) =>
+                    a.fullName?.toUpperCase().localeCompare(b.fullName?.toUpperCase() ?? '') ?? 0,
             );
         },
     });
@@ -56,7 +58,9 @@ type RemovePerson = {
 const useRemovePerson = () => {
     const { invalidateQueries } = useInvalidateQueries();
     return useMutation({
-        mutationFn: async ({ id, version }: RemovePerson) => await api.personRemove(id, version),
+        mutationFn: async ({ id, version }: RemovePerson): Promise<void> => {
+            await api.personRemove(id, version);
+        },
         onSuccess: () => invalidateQueries([Resource.Person, Resource.Task]),
     });
 };

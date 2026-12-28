@@ -8,7 +8,6 @@ import {
     HttpCode,
     HttpStatus,
     Param,
-    ParseIntPipe,
     Patch,
     Post,
     Req,
@@ -27,7 +26,6 @@ import { Request } from 'express';
 import { CreateUserDto } from './dto/create-user.dto';
 import { PublicUserDataDto } from './dto/public-user-data.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { User } from './entities/user.entity';
 import { UserService } from './user.service';
 
 @Controller('users')
@@ -53,7 +51,7 @@ export class UserController {
     @UseGuards(AccessTokenGuard)
     @ApiOkResponse({
         description: 'The found records',
-        schema: { type: 'array', items: { $ref: getSchemaPath(User) } },
+        schema: { type: 'array', items: { $ref: getSchemaPath(PublicUserDataDto) } },
     })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     async findAll(@Req() req: Request): Promise<PublicUserDataDto[]> {
@@ -65,7 +63,7 @@ export class UserController {
     @Post('current')
     @UseGuards(AccessTokenGuard)
     @HttpCode(HttpStatus.OK)
-    @ApiOkResponse({ description: 'The found record', type: User })
+    @ApiOkResponse({ description: 'The found record', type: PublicUserDataDto })
     @ApiNotFoundResponse({ description: 'Record not found' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     async findCurrent(@Req() req: Request): Promise<PublicUserDataDto> {
@@ -78,10 +76,10 @@ export class UserController {
 
     @Get(':id')
     @UseGuards(AccessTokenGuard)
-    @ApiOkResponse({ description: 'The found record', type: User })
+    @ApiOkResponse({ description: 'The found record', type: PublicUserDataDto })
     @ApiNotFoundResponse({ description: 'Record not found' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
-    async findOne(@Param('id', ParseIntPipe) id: string): Promise<PublicUserDataDto> {
+    async findOne(@Param('id') id: string): Promise<PublicUserDataDto> {
         const user = await this.usersService.findOneOrFail({
             where: { id },
         });
@@ -91,12 +89,12 @@ export class UserController {
     @Patch(':id')
     @UseGuards(AccessTokenGuard)
     @ApiOperation({ summary: 'Update user' })
-    @ApiOkResponse({ description: 'The updated record', type: User })
+    @ApiOkResponse({ description: 'The updated record', type: PublicUserDataDto })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
     async update(
         @Req() req: Request,
-        @Param('id', ParseIntPipe) id: string,
+        @Param('id') id: string,
         @Body() payload: UpdateUserDto,
     ): Promise<PublicUserDataDto> {
         const userId = getUserId(req);
@@ -113,7 +111,7 @@ export class UserController {
     })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
-    async remove(@Req() req: Request, @Param('id', ParseIntPipe) id: string): Promise<PublicUserDataDto> {
+    async remove(@Req() req: Request, @Param('id') id: string): Promise<PublicUserDataDto> {
         const userId = getUserId(req);
         const user = await this.usersService.remove(userId, id);
         return this.usersService.toPublic(user);

@@ -2,7 +2,7 @@ import PageLayout from '@/components/layout/PageLayout';
 import PageTitle from '@/components/layout/PageTitle';
 import { TabsContainer } from '@/components/layout/TabsContainer';
 import { AvatarBox } from '@/components/AvatarBox';
-import { CompanyEntity as Company, PayPeriod, Position, PositionHistory } from '@repo/openapi';
+import { CompanyReadDto as Company, PayPeriod, Position, PositionHistory } from '@repo/openapi';
 import usePositionForm from './PositionForm.hooks';
 
 export interface PositionFormProps {

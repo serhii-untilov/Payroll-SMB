@@ -61,7 +61,7 @@ export const SelectPersonForm = (props: SelectPersonFormProps) => {
                                                 ...defaultValue,
                                                 lastName,
                                                 firstName,
-                                                middleName: middleName as unknown as object,
+                                                middleName,
                                             });
                                         });
                                     } else if (option && option.inputValue) {
@@ -72,9 +72,9 @@ export const SelectPersonForm = (props: SelectPersonFormProps) => {
                                             ...defaultValue,
                                             lastName,
                                             firstName,
-                                            middleName: middleName as unknown as object,
+                                            middleName,
                                         });
-                                    } else if (option && !option.inputValue && option.label) {
+                                    } else if (option && !option.inputValue && !option.value && option.label) {
                                         toggleOpen(true);
                                         setDialogValue({ ...defaultValue });
                                     } else {

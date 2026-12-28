@@ -1,34 +1,34 @@
 import { Gender } from '@/types';
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class PersonListItemDto {
-    @ApiProperty()
+    @ApiProperty({ type: String })
     id: string;
 
-    @ApiProperty()
+    @ApiProperty({ type: String })
     firstName: string;
 
-    @ApiProperty()
+    @ApiProperty({ type: String })
     lastName: string;
 
-    @ApiProperty({ nullable: true })
+    @ApiPropertyOptional({ type: String, nullable: true })
     middleName: string | null;
 
-    @ApiProperty()
+    @ApiProperty({ type: String })
     fullName: string;
 
-    @ApiProperty({ nullable: true, type: String, format: 'date' })
+    @ApiPropertyOptional({ nullable: true, type: String, format: 'date' })
     birthDate: Date | null;
 
-    @ApiProperty({ nullable: true })
+    @ApiPropertyOptional({ type: String, nullable: true })
     taxId: string | null;
 
-    @ApiProperty({ enum: Gender, nullable: true })
+    @ApiPropertyOptional({ enum: Gender, enumName: 'Gender', nullable: true })
     gender: Gender | null;
 
-    @ApiProperty({ nullable: true })
+    @ApiPropertyOptional({ type: String, nullable: true })
     phone: string | null;
 
-    @ApiProperty({ nullable: true })
+    @ApiPropertyOptional({ type: String, nullable: true })
     email: string | null;
 }

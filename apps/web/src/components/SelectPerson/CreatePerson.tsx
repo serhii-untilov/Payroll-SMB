@@ -2,7 +2,7 @@ import { Button } from '@/components/layout/Button';
 import TextField from '@/components/layout/TextField';
 import { useCreatePerson } from '@/hooks/queries/usePerson';
 import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Grid } from '@mui/material';
-import { CreatePersonDto, CreatePersonDtoGenderEnum } from '@repo/openapi';
+import { CreatePersonDto, Gender } from '@repo/openapi';
 import { useTranslation } from 'react-i18next';
 
 interface CreatePersonFormProps {
@@ -53,7 +53,7 @@ export default function CreatePerson(props: CreatePersonFormProps) {
                             <TextField
                                 label={t('Middle Name')}
                                 value={dialogValue.middleName}
-                                onChange={(value) => setDialogValue({ ...dialogValue, middleName: value as unknown as object })}
+                                onChange={(value) => setDialogValue({ ...dialogValue, middleName: value })}
                             />
                         </Grid>
                         <Grid item xs={4}>
@@ -66,15 +66,17 @@ export default function CreatePerson(props: CreatePersonFormProps) {
                         <Grid item xs={4}>
                             <TextField
                                 label={t('Birth Date')}
-                                value={dialogValue.birthDate}
-                                onChange={(value) => setDialogValue({ ...dialogValue, birthDate: value })}
+                                value={dialogValue.birthDate ? dialogValue.birthDate.toISOString().slice(0, 10) : ''}
+                                onChange={(value) =>
+                                    setDialogValue({ ...dialogValue, birthDate: value ? new Date(value) : null })
+                                }
                             />
                         </Grid>
                         <Grid item xs={4}>
                             <TextField
                                 label={t('Sex')}
                                 value={dialogValue.gender}
-                                onChange={(value) => setDialogValue({ ...dialogValue, gender: value as CreatePersonDtoGenderEnum })}
+                                onChange={(value) => setDialogValue({ ...dialogValue, gender: value as Gender })}
                             />
                         </Grid>
                     </Grid>

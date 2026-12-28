@@ -1,5 +1,5 @@
 import { Link } from '@/components/layout/Link';
-import { CompanyEntity as Company } from '@repo/openapi';
+import { CompanyReadDto as Company } from '@repo/openapi';
 import { Typography } from '@mui/material';
 
 const CompanyName = ({ company }: { company: Company }) => {

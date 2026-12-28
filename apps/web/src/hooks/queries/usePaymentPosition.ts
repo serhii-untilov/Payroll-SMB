@@ -2,7 +2,6 @@ import { api } from '@/api';
 import {
     CreatePaymentPositionDto,
     FindAllPaymentPositionDto,
-    FindOnePaymentPositionDto,
     PaymentPosition,
     Resource,
     UpdatePaymentPositionDto,
@@ -10,10 +9,15 @@ import {
 import { useMutation, useQuery } from '@tanstack/react-query';
 import useInvalidateQueries from '../useInvalidateQueries';
 
-const useGetPaymentPosition = (id: string, params?: FindOnePaymentPositionDto) => {
+type FindOnePaymentPositionParams = {
+    relations?: boolean;
+    withDeleted?: boolean;
+};
+
+const useGetPaymentPosition = (id: string, params?: FindOnePaymentPositionParams) => {
     return useQuery<PaymentPosition, Error>({
         queryKey: [Resource.PaymentPosition, { id, ...params }],
-        queryFn: async () => (await api.paymentPositionFindOne(id, params ?? {})).data,
+        queryFn: async () => (await api.paymentPositionFindOne(id, params?.relations, params?.withDeleted)).data,
         enabled: !!id,
     });
 };
@@ -51,8 +55,9 @@ type RemovePaymentPosition = {
 const useUpdatePaymentPosition = () => {
     const { invalidateQueries } = useInvalidateQueries();
     return useMutation({
-        mutationFn: async ({ id, version, dto }: UpdatePaymentPosition): Promise<PaymentPosition> =>
-            (await api.paymentPositionUpdate(id, version, dto)).data,
+        mutationFn: async ({ id, version, dto }: UpdatePaymentPosition): Promise<void> => {
+            await api.paymentPositionUpdate(id, version, dto);
+        },
         onSuccess: () => {
             invalidateQueries([Resource.PaymentPosition, Resource.Payment]);
         },
@@ -62,8 +67,9 @@ const useUpdatePaymentPosition = () => {
 const useRemovePaymentPosition = () => {
     const { invalidateQueries } = useInvalidateQueries();
     return useMutation({
-        mutationFn: async ({ id, version }: RemovePaymentPosition) =>
-            (await api.paymentPositionRemove(id, version)).data,
+        mutationFn: async ({ id, version }: RemovePaymentPosition): Promise<void> => {
+            await api.paymentPositionRemove(id, version);
+        },
         onSuccess: () => {
             invalidateQueries([Resource.PaymentPosition, Resource.Payment]);
         },

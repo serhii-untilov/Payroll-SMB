@@ -36,7 +36,14 @@ export class UserService {
         if (exists) {
             throw new HttpException('User already exists.', HttpStatus.CONFLICT);
         }
-        return await this.userRepository.save(payload);
+        const id = IdGenerator.nextId();
+        return await this.userRepository.save({
+            id,
+            firstName: payload.firstName,
+            lastName: payload.lastName,
+            email: payload.email,
+            passwordHash: payload.password,
+        });
     }
 
     async create(userId: string, payload: CreateUserDto): Promise<User> {
@@ -45,7 +52,9 @@ export class UserService {
             throw new HttpException('User already exists.', HttpStatus.CONFLICT);
         }
         const currentRoleType = await this.getUserRoleType(userId);
-        const newRoleType = (await this.rolesService.getRoleType(payload.roleId)) as RoleType;
+        const newRoleType = payload.roleId
+            ? ((await this.rolesService.getRoleType(payload.roleId)) as RoleType)
+            : RoleType.Employee;
         if (!this.accessService.canManageRole(currentRoleType, newRoleType)) {
             throw new ForbiddenException(`User doesn't have access to the requested operation.`);
         }
@@ -55,7 +64,7 @@ export class UserService {
             firstName: payload.firstName,
             lastName: payload.lastName,
             email: payload.email,
-            password: payload.password,
+            passwordHash: payload.password,
             ...(userId ? { createdUserId: userId } : {}),
             ...(userId ? { updatedUserId: userId } : {}),
         });
@@ -96,7 +105,7 @@ export class UserService {
     }
 
     public toPublic(user: User): PublicUserDataDto {
-        const publicUser = _.omit(user, ['password', 'refreshToken']);
+        const publicUser = _.omit(user, ['passwordHash', 'refreshToken']);
         return publicUser;
     }
 

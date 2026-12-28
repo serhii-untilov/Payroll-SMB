@@ -20,7 +20,7 @@ export default function useForm(personList: PersonListItemDto[]) {
         return {
             lastName: '',
             firstName: '',
-            middleName: '' as unknown as object,
+            middleName: '',
             taxId: '',
         };
     }, []);

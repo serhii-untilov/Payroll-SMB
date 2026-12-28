@@ -3,7 +3,7 @@ import { useUpdateUser } from '@/hooks/queries/useUser';
 import { AppMessage } from '@/types';
 import { getDirtyValues } from '@/utils/getDirtyValues';
 import { snackbarError, snackbarFormErrors } from '@/utils/snackbar';
-import { User } from '@repo/openapi';
+import { PublicUserDataDto as User } from '@repo/openapi';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { t } from 'i18next';
 import { useCallback, useEffect, useMemo } from 'react';
@@ -32,6 +32,9 @@ const useUserDetailsForm = ({ user }: { user: User }) => {
 
     const save = useCallback(
         async (data: FormType) => {
+            if (!user.id) {
+                throw new Error('User ID is not defined');
+            }
             const dirtyValues = getDirtyValues(dirtyFields, data);
             return await updateUser.mutateAsync({
                 id: user.id,

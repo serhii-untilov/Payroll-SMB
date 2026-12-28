@@ -24,13 +24,13 @@ import {
 } from '@nestjs/swagger';
 import { deepTransformToShortDate } from '@repo/shared';
 import { Request } from 'express';
+import { IdDto } from '../common/dto/id.dto';
 import { CompanyService } from './company.service';
 import { CompanyReadDto } from './dto/company-read.dto';
 import { CreateCompanyDto } from './dto/create-company.dto';
 import { ListCompaniesQueryDto } from './dto/list-companies-query.dto';
 import { ListCompaniesDto } from './dto/list-companies.dto';
 import { UpdateCompanyDto } from './dto/update-company.dto';
-import { CompanyEntity } from './entities/company.entity';
 
 @Controller('companies')
 @ApiBearerAuth()
@@ -42,18 +42,19 @@ export class CompanyController {
     @ApiOperation({ summary: 'Create company' })
     @ApiCreatedResponse({
         description: 'The record has been successfully created',
-        type: CompanyEntity,
+        type: IdDto,
     })
     @ApiForbiddenResponse({ description: 'Forbidden' })
-    async create(@Req() req: Request, @Body() dto: CreateCompanyDto): Promise<string> {
+    async create(@Req() req: Request, @Body() dto: CreateCompanyDto): Promise<IdDto> {
         const userId = getUserId(req);
-        return await this.service.create(userId, deepTransformToShortDate(dto));
+        const id = await this.service.create(userId, deepTransformToShortDate(dto));
+        return { id };
     }
 
     @Patch(':id/:version')
     @UseGuards(AccessTokenGuard)
     @ApiOperation({ summary: 'Update a company' })
-    @ApiOkResponse({ description: 'The updated record', type: CompanyEntity })
+    @ApiOkResponse({ description: 'The record has been successfully updated' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
     async update(
@@ -69,7 +70,7 @@ export class CompanyController {
     @Delete(':id/:version')
     @UseGuards(AccessTokenGuard)
     @ApiOperation({ summary: 'Soft delete a company' })
-    @ApiOkResponse({ description: 'The record has been successfully deleted', type: CompanyEntity })
+    @ApiOkResponse({ description: 'The record has been successfully deleted' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
     async remove(
@@ -84,7 +85,7 @@ export class CompanyController {
     @Post(':id/restore/:version')
     @UseGuards(AccessTokenGuard)
     @ApiOperation({ summary: 'Restore a company' })
-    @ApiOkResponse({ description: 'The record has been successfully restored', type: CompanyEntity })
+    @ApiOkResponse({ description: 'The record has been successfully restored' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
     async restore(
@@ -110,7 +111,7 @@ export class CompanyController {
 
     @Get('last')
     @UseGuards(AccessTokenGuard)
-    @ApiOkResponse({ description: 'The found record', type: CompanyEntity })
+    @ApiOkResponse({ description: 'The found record', type: CompanyReadDto })
     @ApiNotFoundResponse({ description: 'Record not found' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     async findLast(@Req() req: Request): Promise<CompanyReadDto | undefined> {
@@ -120,7 +121,7 @@ export class CompanyController {
 
     @Get(':id')
     @UseGuards(AccessTokenGuard)
-    @ApiOkResponse({ description: 'The found record', type: CompanyEntity })
+    @ApiOkResponse({ description: 'The found record', type: CompanyReadDto })
     @ApiNotFoundResponse({ description: 'Record not found' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     async findOne(@Req() req: Request, @Param('id') id: string): Promise<CompanyReadDto> {

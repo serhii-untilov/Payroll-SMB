@@ -92,7 +92,9 @@ function useColumns(payPeriod: PayPeriod) {
                 width: 300,
                 sortable: true,
                 valueGetter: (params) => {
-                    return payPeriod ? params.row?.history?.findLast((o: PositionHistory) => findFn(o))?.department?.name || '' : '';
+                    return payPeriod
+                        ? params.row?.history?.findLast((o: PositionHistory) => findFn(o))?.department?.name || ''
+                        : '';
                 },
             },
             {
@@ -102,7 +104,9 @@ function useColumns(payPeriod: PayPeriod) {
                 width: 250,
                 sortable: true,
                 valueGetter: (params) => {
-                    return payPeriod ? params.row?.history?.findLast((o: PositionHistory) => findFn(o))?.workTimeNorm?.name || '' : '';
+                    return payPeriod
+                        ? params.row?.history?.findLast((o: PositionHistory) => findFn(o))?.workTimeNorm?.name || ''
+                        : '';
                 },
             },
             {
@@ -112,7 +116,9 @@ function useColumns(payPeriod: PayPeriod) {
                 width: 190,
                 sortable: true,
                 valueGetter: (params) => {
-                    return payPeriod ? params.row?.history?.findLast((o: PositionHistory) => findFn(o))?.paymentType?.name || '' : '';
+                    return payPeriod
+                        ? params.row?.history?.findLast((o: PositionHistory) => findFn(o))?.paymentType?.name || ''
+                        : '';
                 },
             },
             {
@@ -122,7 +128,9 @@ function useColumns(payPeriod: PayPeriod) {
                 width: 110,
                 sortable: true,
                 valueGetter: (params) => {
-                    const wage = payPeriod ? params.row?.history?.findLast((o: PositionHistory) => findFn(o))?.wage || '' : '';
+                    const wage = payPeriod
+                        ? params.row?.history?.findLast((o: PositionHistory) => findFn(o))?.wage || ''
+                        : '';
                     return Number(wage) === 0 ? '' : wage;
                 },
             },
@@ -133,7 +141,9 @@ function useColumns(payPeriod: PayPeriod) {
                 width: 80,
                 sortable: true,
                 valueGetter: (params) => {
-                    return payPeriod ? params.row?.history?.findLast((o: PositionHistory) => findFn(o))?.rate || '' : '';
+                    return payPeriod
+                        ? params.row?.history?.findLast((o: PositionHistory) => findFn(o))?.rate || ''
+                        : '';
                 },
             },
             {

@@ -27,7 +27,7 @@ export function SelectPaymentType(props: SelectPaymentTypeProps) {
                 <FormAutocomplete
                     disabled={disabled}
                     autoFocus={autoFocus}
-                    valueType={'number'}
+                    valueType={'string'}
                     control={control}
                     label={label ?? t('Type of Payment')}
                     name={name ?? 'paymentTypeId'}

@@ -2,6 +2,7 @@ import { api } from '@/api';
 import {
     CreateWorkTimeNormDto,
     FindWorkTimeNormDto,
+    IdDto,
     Resource,
     UpdateWorkTimeNormDto,
     WorkTimeNorm,
@@ -11,8 +12,8 @@ import useInvalidateQueries from '../useInvalidateQueries';
 
 const useGetWorkTimeNorm = (id: string, params?: FindWorkTimeNormDto) => {
     return useQuery<WorkTimeNorm, Error>({
-        queryKey: [Resource.WorkTimeNorm, { id }],
-        queryFn: async () => (await api.workTimeNormFindOne(id, params ?? {})).data,
+        queryKey: [Resource.WorkTimeNorm, { id, ...params }],
+        queryFn: async () => (await api.workTimeNormFindOne(id, params?.relations)).data,
         enabled: !!id,
     });
 };
@@ -31,8 +32,7 @@ const useGetWorkTimeNormList = (params?: FindWorkTimeNormDto) => {
 const useCreateWorkTimeNorm = () => {
     const { invalidateQueries } = useInvalidateQueries();
     return useMutation({
-        mutationFn: async (dto: CreateWorkTimeNormDto): Promise<WorkTimeNorm> =>
-            (await api.workTimeNormCreate(dto)).data,
+        mutationFn: async (dto: CreateWorkTimeNormDto): Promise<IdDto> => (await api.workTimeNormCreate(dto)).data,
         onSuccess: () => {
             invalidateQueries([Resource.WorkTimeNorm]);
         },
@@ -53,8 +53,9 @@ type RemoveWorkTimeNorm = {
 const useUpdateWorkTimeNorm = () => {
     const { invalidateQueries } = useInvalidateQueries();
     return useMutation({
-        mutationFn: async ({ id, version, dto }: UpdateWorkTimeNorm): Promise<WorkTimeNorm> =>
-            (await api.workTimeNormUpdate(id, version, dto)).data,
+        mutationFn: async ({ id, version, dto }: UpdateWorkTimeNorm): Promise<void> => {
+            await api.workTimeNormUpdate(id, version, dto);
+        },
         onSuccess: () => invalidateQueries([Resource.WorkTimeNorm]),
     });
 };
@@ -62,7 +63,9 @@ const useUpdateWorkTimeNorm = () => {
 const useRemoveWorkTimeNorm = () => {
     const { invalidateQueries } = useInvalidateQueries();
     return useMutation({
-        mutationFn: async ({ id, version }: RemoveWorkTimeNorm) => (await api.workTimeNormRemove(id, version)).data,
+        mutationFn: async ({ id, version }: RemoveWorkTimeNorm): Promise<void> => {
+            await api.workTimeNormRemove(id, version);
+        },
         onSuccess: () => invalidateQueries([Resource.WorkTimeNorm]),
     });
 };

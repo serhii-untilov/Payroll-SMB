@@ -72,10 +72,10 @@ export default function usePayPeriodList(params: PayPeriodListProps) {
                 id: params.currentPayPeriod.id,
                 version: params.currentPayPeriod.version,
             });
-            setPayPeriod(prior);
+            dispatch(setPayPeriod(prior));
             await invalidate();
         }
-    }, [invalidate, openPayPeriod, params.currentPayPeriod]);
+    }, [dispatch, invalidate, openPayPeriod, params.currentPayPeriod]);
 
     const columns = useColumns();
 

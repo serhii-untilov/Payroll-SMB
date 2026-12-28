@@ -1,5 +1,5 @@
 import { useRemoveDepartment } from '@/hooks/queries/useDepartment';
-import { DepartmentEntity as Department } from '@repo/openapi';
+import { DepartmentReadDto as Department } from '@repo/openapi';
 import { GridColDef, GridRowSelectionModel } from '@mui/x-data-grid';
 import { date2view } from '@repo/shared';
 import { Dispatch, useCallback, useMemo } from 'react';
@@ -77,13 +77,13 @@ function useColumns() {
                 },
             },
             {
-                field: 'parentDepartment',
+                field: 'parentDepartmentName',
                 headerName: t('Parent Department'),
                 type: 'string',
                 width: 250,
                 sortable: true,
                 valueGetter: (params) => {
-                    return params.row.parentDepartment?.name ?? '';
+                    return params.row.parentDepartmentName ?? '';
                 },
             },
         ],

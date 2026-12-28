@@ -13,6 +13,7 @@ import {
     ParseIntPipe,
     Patch,
     Post,
+    Query,
     Req,
     UseGuards,
 } from '@nestjs/common';
@@ -75,11 +76,11 @@ export class PositionsController {
     @ApiForbiddenResponse({ description: 'Forbidden' })
     async findOne(
         @Req() req: Request,
-        @Param('id', ParseIntPipe) id: string,
-        @Body() params: FindOnePositionDto,
+        @Param('id') id: string,
+        @Query() params?: FindOnePositionDto,
     ): Promise<Position> {
         const userId = getUserId(req);
-        const found = await this.service.findOne(id, params);
+        const found = await this.service.findOne(id, params ? deepTransformToShortDate(params) : undefined);
         await this.service.requireAccessOrFail(userId, Action.Read, { companyId: found.companyId });
         return found;
     }
@@ -92,7 +93,7 @@ export class PositionsController {
     @ApiNotFoundResponse({ description: 'Not found' })
     async update(
         @Req() req: Request,
-        @Param('id', ParseIntPipe) id: string,
+        @Param('id') id: string,
         @Param('version', ParseIntPipe) version: number,
         @Body() payload: UpdatePositionDto,
     ): Promise<Position> {
@@ -108,7 +109,7 @@ export class PositionsController {
     @ApiNotFoundResponse({ description: 'Not found' })
     async remove(
         @Req() req: Request,
-        @Param('id', ParseIntPipe) id: string,
+        @Param('id') id: string,
         @Param('version', ParseIntPipe) version: number,
     ): Promise<Position> {
         const userId = getUserId(req);

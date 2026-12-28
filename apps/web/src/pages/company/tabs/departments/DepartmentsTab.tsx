@@ -1,7 +1,7 @@
 import ErrorDisplay from '@/components/ErrorDisplay';
 import { LoadingDisplay } from '@/components/LoadingDisplay';
 import { useGetDepartmentList } from '@/hooks/queries/useDepartment';
-import { CompanyEntity as Company } from '@repo/openapi';
+import { CompanyReadDto as Company } from '@repo/openapi';
 import DepartmentList from './DepartmentList';
 
 type DepartmentsTabProps = {
@@ -11,7 +11,6 @@ type DepartmentsTabProps = {
 export default function DepartmentsTab({ company }: DepartmentsTabProps) {
     const { data, isLoading, isError, error } = useGetDepartmentList({
         companyId: company.id,
-        relations: true,
     });
 
     return (

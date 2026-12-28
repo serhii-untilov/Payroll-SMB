@@ -27,8 +27,8 @@ export async function authLogout() {
     }
 }
 
-export async function userFindCurrent(params?: Record<string, unknown>) {
-    return (await api.userFindCurrent(params ?? {})).data;
+export async function userFindCurrent() {
+    return (await api.userFindCurrent()).data;
 }
 
 export async function demo() {

@@ -53,7 +53,7 @@ export class AuthService {
                 throw new BadRequestException('User not found');
             }
             // Compare password securely
-            if (!(await bcrypt.compare(auth.password, user.passwordHash))) {
+            if (!user.passwordHash || !(await bcrypt.compare(auth.password, user.passwordHash))) {
                 throw new UnauthorizedException('Password is incorrect');
             }
 

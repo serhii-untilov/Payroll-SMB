@@ -26,7 +26,7 @@ export class PayPeriodCalculationService {
         @Inject(forwardRef(() => PayFundService)) private payFundsService: PayFundService,
         @Inject(forwardRef(() => PositionsService)) private positionsService: PositionsService,
         @Inject(forwardRef(() => UserService)) private usersService: UserService,
-    ) { }
+    ) {}
 
     private async initContext(userId: string, companyId: string): Promise<Context> {
         const company = await this.companiesService.findOne(userId, companyId);

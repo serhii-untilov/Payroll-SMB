@@ -1,5 +1,5 @@
 import { useGetJobList } from '@/hooks/queries/useJob';
-import { JobEntity as Job } from '@repo/openapi';
+import { JobListItemDto } from '@repo/openapi';
 import { useTranslation } from 'react-i18next';
 import { FormAutocomplete } from './form/FormAutocomplete';
 import ErrorDisplay from './ErrorDisplay';
@@ -20,14 +20,14 @@ export function SelectJob({ control, label, id, name }: Props) {
             {isError && <ErrorDisplay error={error} />}
             {data && (
                 <FormAutocomplete
-                    valueType={'number'}
+                    valueType={'string'}
                     control={control}
                     label={label ?? t('Job')}
                     name={name ?? 'jobId'}
                     id={id ?? 'jobId'}
                     autoComplete="jobId"
                     options={
-                        data?.map((o: Job) => {
+                        data?.map((o: JobListItemDto) => {
                             return { label: o.name, value: o.id };
                         }) ?? []
                     }

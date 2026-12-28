@@ -1,7 +1,7 @@
 import PageLayout from '@/components/layout/PageLayout';
 import PageTitle from '@/components/layout/PageTitle';
 import { TabsContainer } from '@/components/layout/TabsContainer';
-import { CompanyEntity as Company } from '@repo/openapi';
+import { CompanyReadDto as Company } from '@repo/openapi';
 import useCompanyForm from './CompanyForm.hooks';
 
 interface CompanyFormProps {

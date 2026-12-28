@@ -22,16 +22,12 @@
         "noImplicitReturns": true,
         "isolatedModules": true,
         "strictPropertyInitialization": false,
-
-        // To make AI fixes more accurate:
         "strict": true,
         "noUnusedLocals": true,
         "noUnusedParameters": true,
-        // "noImplicitAny": true,
-
         "paths": {
-            "@/*": ["./src/*"],
-            "@/test": ["./test/index"]
+            "@/test": ["./test/index"],
+            "@/*": ["./src/*"]
         }
     },
     "include": ["src", "test", "jest.config.ts", "tsconfig-paths-bootstrap.js"],

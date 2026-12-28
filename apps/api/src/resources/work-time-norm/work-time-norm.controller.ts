@@ -11,6 +11,7 @@ import {
     ParseIntPipe,
     Patch,
     Post,
+    Query,
     Req,
     UseGuards,
 } from '@nestjs/common';
@@ -25,6 +26,7 @@ import {
 } from '@nestjs/swagger';
 import { deepTransformToShortDate } from '@repo/shared';
 import { Request } from 'express';
+import { IdDto } from '../common/dto/id.dto';
 import { CreateWorkTimeNormDto } from './dto/create-work-time-norm.dto';
 import { FindWorkTimeNormDto } from './dto/find-work-time-norm.dto';
 import { UpdateWorkTimeNormDto } from './dto/update-work-time-norm.dto';
@@ -41,12 +43,13 @@ export class WorkTimeNormController {
     @ApiOperation({ summary: 'Create Work Norm record' })
     @ApiCreatedResponse({
         description: 'The record has been successfully created',
-        type: WorkTimeNorm,
+        type: IdDto,
     })
     @ApiForbiddenResponse({ description: 'Forbidden' })
-    async create(@Req() req: Request, @Body() payload: CreateWorkTimeNormDto) {
+    async create(@Req() req: Request, @Body() payload: CreateWorkTimeNormDto): Promise<IdDto> {
         const userId = getUserId(req);
-        return await this.service.create(userId, deepTransformToShortDate(payload));
+        const id = await this.service.create(userId, deepTransformToShortDate(payload));
+        return { id };
     }
 
     @Post('list')
@@ -67,7 +70,7 @@ export class WorkTimeNormController {
     @ApiOkResponse({ description: 'The found record', type: WorkTimeNorm })
     @ApiNotFoundResponse({ description: 'Record not found' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
-    async findOne(@Req() req: Request, @Param('id') id: string, @Body() params: FindWorkTimeNormDto) {
+    async findOne(@Req() req: Request, @Param('id') id: string, @Query() params?: FindWorkTimeNormDto) {
         const userId = getUserId(req);
         return await this.service.findOne(userId, id, params);
     }
@@ -75,7 +78,7 @@ export class WorkTimeNormController {
     @Patch(':id/:version')
     @UseGuards(AccessTokenGuard)
     @ApiOperation({ summary: 'Update a Work Norm record' })
-    @ApiOkResponse({ description: 'The updated record', type: WorkTimeNorm })
+    @ApiOkResponse({ description: 'The record has been successfully updated' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
     async update(
@@ -83,19 +86,23 @@ export class WorkTimeNormController {
         @Param('id') id: string,
         @Param('version', ParseIntPipe) version: number,
         @Body() payload: UpdateWorkTimeNormDto,
-    ) {
+    ): Promise<void> {
         const userId = getUserId(req);
-        return await this.service.update(userId, id, version, deepTransformToShortDate(payload));
+        await this.service.update(userId, id, version, deepTransformToShortDate(payload));
     }
 
     @Delete(':id/:version')
     @UseGuards(AccessTokenGuard)
     @ApiOperation({ summary: 'Soft delete a Work Norm record' })
-    @ApiOkResponse({ description: 'The record has been successfully deleted', type: WorkTimeNorm })
+    @ApiOkResponse({ description: 'The record has been successfully deleted' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
-    async remove(@Req() req: Request, @Param('id') id: string, @Param('version', ParseIntPipe) version: number) {
+    async remove(
+        @Req() req: Request,
+        @Param('id') id: string,
+        @Param('version', ParseIntPipe) version: number,
+    ): Promise<void> {
         const userId = getUserId(req);
-        return await this.service.remove(userId, id, version);
+        await this.service.remove(userId, id, version);
     }
 }

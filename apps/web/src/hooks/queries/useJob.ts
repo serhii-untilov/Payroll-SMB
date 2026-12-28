@@ -1,18 +1,19 @@
 import { api } from '@/api';
-import { JobEntity as Job, JobListItemDto, Resource } from '@repo/openapi';
+import { JobListItemDto, JobReadDto, Resource } from '@repo/openapi';
 import { useQuery } from '@tanstack/react-query';
 
 const useGetJob = (id: string) => {
-    return useQuery<Job, Error>({
-        queryKey: [Resource.Job],
+    return useQuery<JobReadDto, Error>({
+        queryKey: [Resource.Job, { id }],
         queryFn: async () => (await api.jobFindOne(id)).data,
+        enabled: !!id,
     });
 };
 
 const useGetJobList = () => {
     return useQuery<JobListItemDto[], Error>({
         queryKey: [Resource.Job, 'list'],
-        queryFn: async () => (await api.jobFindAll({})).data.items,
+        queryFn: async () => (await api.jobFindAll({ page: { page: 1, limit: 100 } })).data.items,
     });
 };
 

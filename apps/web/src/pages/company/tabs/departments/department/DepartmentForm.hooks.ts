@@ -38,15 +38,18 @@ export default function useDepartmentForm(props: DepartmentFormProps) {
     useEffect(() => snackbarFormErrors(t, formErrors), [formErrors, t]);
 
     const save = useCallback(
-        async (data: FormType) => {
+        async (data: FormType): Promise<string | undefined> => {
             const dirtyValues = getDirtyValues(dirtyFields, data);
-            return props.department
-                ? await updateDepartment.mutateAsync({
-                      id: props.department.id,
-                      version: props.department.version,
-                      dto: dirtyValues,
-                  })
-                : await createDepartment.mutateAsync(data);
+            if (props.department) {
+                await updateDepartment.mutateAsync({
+                    id: props.department.id,
+                    version: props.department.version,
+                    dto: dirtyValues,
+                });
+                return props.department.id;
+            }
+            const { id } = await createDepartment.mutateAsync(data);
+            return id;
         },
         [createDepartment, updateDepartment, dirtyFields, props],
     );
@@ -58,8 +61,8 @@ export default function useDepartmentForm(props: DepartmentFormProps) {
                 return;
             }
             try {
-                const response = await save(data);
-                if (props.setDepartmentId) props.setDepartmentId(response.id);
+                const departmentId = await save(data);
+                if (props.setDepartmentId && departmentId) props.setDepartmentId(departmentId);
                 props.setOpen(false);
                 reset();
             } catch (e: unknown) {

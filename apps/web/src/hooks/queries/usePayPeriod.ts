@@ -10,18 +10,26 @@ import {
 import { useMutation, useQuery } from '@tanstack/react-query';
 import useInvalidateQueries from '../useInvalidateQueries';
 
+type FindOnePayPeriodParams = {
+    relations?: boolean;
+    fullFieldList?: boolean;
+};
+
 const useGetPayPeriodList = (params: FindAllPayPeriodDto) => {
     return useQuery<PayPeriod[], Error>({
         queryKey: [Resource.PayPeriod, 'all', params],
         queryFn: async () =>
-            (await api.payPeriodFindAll(params)).data.sort((a: PayPeriod, b: PayPeriod) => a.dateFrom.getTime() - b.dateFrom.getTime()),
+            (await api.payPeriodFindAll(params)).data.sort(
+                (a: PayPeriod, b: PayPeriod) => a.dateFrom.getTime() - b.dateFrom.getTime(),
+            ),
     });
 };
 
-const useGetPayPeriod = (id: string, options?: Record<string, unknown>) => {
+const useGetPayPeriod = (id: string, options?: FindOnePayPeriodParams) => {
     return useQuery<PayPeriod, Error>({
         queryKey: [Resource.PayPeriod, 'one', { id, ...options }],
-        queryFn: async () => (await api.payPeriodFindOne(id, options)).data,
+        queryFn: async () => (await api.payPeriodFindOne(id, options?.relations, options?.fullFieldList)).data,
+        enabled: !!id,
     });
 };
 

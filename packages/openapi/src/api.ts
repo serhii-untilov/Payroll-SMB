@@ -262,7 +262,7 @@ export interface AuthDto {
      * @type {boolean}
      * @memberof AuthDto
      */
-    'rememberMe': boolean;
+    'rememberMe'?: boolean;
 }
 /**
  * 
@@ -477,6 +477,46 @@ export interface CompanyEntity {
 /**
  * 
  * @export
+ * @interface CompanyFiltersDto
+ */
+export interface CompanyFiltersDto {
+    /**
+     * Pay period range [from, to] YYYY-MM-DD
+     * @type {Array<string>}
+     * @memberof CompanyFiltersDto
+     */
+    'payPeriod'?: Array<string>;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof CompanyFiltersDto
+     */
+    'lawId'?: Array<string>;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof CompanyFiltersDto
+     */
+    'accountingId'?: Array<string>;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof CompanyFiltersDto
+     */
+    'paymentSchedule'?: Array<CompanyFiltersDtoPaymentScheduleEnum>;
+}
+
+export const CompanyFiltersDtoPaymentScheduleEnum = {
+    Every15Day: 'every-15-day',
+    LastDay: 'last-day',
+    NextMonth: 'next-month'
+} as const;
+
+export type CompanyFiltersDtoPaymentScheduleEnum = typeof CompanyFiltersDtoPaymentScheduleEnum[keyof typeof CompanyFiltersDtoPaymentScheduleEnum];
+
+/**
+ * 
+ * @export
  * @interface CompanyListItemDto
  */
 export interface CompanyListItemDto {
@@ -494,64 +534,64 @@ export interface CompanyListItemDto {
     'name': string;
     /**
      * 
-     * @type {object}
+     * @type {string}
      * @memberof CompanyListItemDto
      */
-    'taxId': object | null;
-    /**
-     * 
-     * @type {object}
-     * @memberof CompanyListItemDto
-     */
-    'lawId': object | null;
-    /**
-     * 
-     * @type {object}
-     * @memberof CompanyListItemDto
-     */
-    'lawName': object;
-    /**
-     * 
-     * @type {object}
-     * @memberof CompanyListItemDto
-     */
-    'accountingId': object | null;
-    /**
-     * 
-     * @type {object}
-     * @memberof CompanyListItemDto
-     */
-    'accountingName': object;
+    'taxId'?: string | null;
     /**
      * 
      * @type {string}
      * @memberof CompanyListItemDto
      */
-    'paymentSchedule': CompanyListItemDtoPaymentScheduleEnum | null;
+    'lawId'?: string | null;
     /**
      * 
      * @type {string}
      * @memberof CompanyListItemDto
      */
-    'dateFrom': string;
+    'lawName'?: string;
     /**
      * 
      * @type {string}
      * @memberof CompanyListItemDto
      */
-    'dateTo': string;
+    'accountingId'?: string | null;
     /**
      * 
      * @type {string}
      * @memberof CompanyListItemDto
      */
-    'payPeriod': string;
+    'accountingName'?: string;
     /**
      * 
-     * @type {string}
+     * @type {PaymentSchedule}
      * @memberof CompanyListItemDto
      */
-    'checkDate': string;
+    'paymentSchedule'?: PaymentSchedule;
+    /**
+     * 
+     * @type {Date}
+     * @memberof CompanyListItemDto
+     */
+    'dateFrom': Date;
+    /**
+     * 
+     * @type {Date}
+     * @memberof CompanyListItemDto
+     */
+    'dateTo': Date;
+    /**
+     * 
+     * @type {Date}
+     * @memberof CompanyListItemDto
+     */
+    'payPeriod': Date;
+    /**
+     * 
+     * @type {Date}
+     * @memberof CompanyListItemDto
+     */
+    'checkDate': Date;
     /**
      * 
      * @type {number}
@@ -560,14 +600,113 @@ export interface CompanyListItemDto {
     'version': number;
 }
 
-export const CompanyListItemDtoPaymentScheduleEnum = {
-    Every15Day: 'every-15-day',
-    LastDay: 'last-day',
-    NextMonth: 'next-month'
-} as const;
 
-export type CompanyListItemDtoPaymentScheduleEnum = typeof CompanyListItemDtoPaymentScheduleEnum[keyof typeof CompanyListItemDtoPaymentScheduleEnum];
+/**
+ * 
+ * @export
+ * @interface CompanyReadDto
+ */
+export interface CompanyReadDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof CompanyReadDto
+     */
+    'id': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CompanyReadDto
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CompanyReadDto
+     */
+    'taxId'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof CompanyReadDto
+     */
+    'lawId'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof CompanyReadDto
+     */
+    'lawName'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CompanyReadDto
+     */
+    'accountingId'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof CompanyReadDto
+     */
+    'accountingName'?: string;
+    /**
+     * 
+     * @type {PaymentSchedule}
+     * @memberof CompanyReadDto
+     */
+    'paymentSchedule'?: PaymentSchedule;
+    /**
+     * 
+     * @type {Date}
+     * @memberof CompanyReadDto
+     */
+    'dateFrom': Date;
+    /**
+     * 
+     * @type {Date}
+     * @memberof CompanyReadDto
+     */
+    'dateTo': Date;
+    /**
+     * 
+     * @type {Date}
+     * @memberof CompanyReadDto
+     */
+    'payPeriod': Date;
+    /**
+     * 
+     * @type {Date}
+     * @memberof CompanyReadDto
+     */
+    'checkDate': Date;
+    /**
+     * 
+     * @type {number}
+     * @memberof CompanyReadDto
+     */
+    'version': number;
+}
 
+
+/**
+ * 
+ * @export
+ * @interface CompanySearchDto
+ */
+export interface CompanySearchDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof CompanySearchDto
+     */
+    'name'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CompanySearchDto
+     */
+    'taxId'?: string;
+}
 /**
  * 
  * @export
@@ -606,28 +745,28 @@ export interface CreateCompanyDto {
     'paymentSchedule'?: CreateCompanyDtoPaymentScheduleEnum | null;
     /**
      * 
-     * @type {string}
+     * @type {Date}
      * @memberof CreateCompanyDto
      */
-    'dateFrom'?: string;
+    'dateFrom'?: Date;
     /**
      * 
-     * @type {string}
+     * @type {Date}
      * @memberof CreateCompanyDto
      */
-    'dateTo'?: string;
+    'dateTo'?: Date;
     /**
      * 
-     * @type {string}
+     * @type {Date}
      * @memberof CreateCompanyDto
      */
-    'payPeriod'?: string;
+    'payPeriod'?: Date;
     /**
      * 
-     * @type {string}
+     * @type {Date}
      * @memberof CreateCompanyDto
      */
-    'checkDate'?: string;
+    'checkDate'?: Date;
 }
 
 export const CreateCompanyDtoPaymentScheduleEnum = {
@@ -658,22 +797,22 @@ export interface CreateDepartmentDto {
     'companyId': string;
     /**
      * 
-     * @type {string}
+     * @type {Date}
      * @memberof CreateDepartmentDto
      */
-    'dateFrom'?: string;
+    'dateFrom'?: Date;
+    /**
+     * 
+     * @type {Date}
+     * @memberof CreateDepartmentDto
+     */
+    'dateTo'?: Date;
     /**
      * 
      * @type {string}
      * @memberof CreateDepartmentDto
      */
-    'dateTo'?: string;
-    /**
-     * 
-     * @type {object}
-     * @memberof CreateDepartmentDto
-     */
-    'parentDepartmentId'?: object | null;
+    'parentDepartmentId'?: string | null;
 }
 /**
  * 
@@ -696,16 +835,16 @@ export interface CreateJobDto {
 export interface CreateMinWageDto {
     /**
      * 
-     * @type {string}
+     * @type {Date}
      * @memberof CreateMinWageDto
      */
-    'dateFrom': string;
+    'dateFrom': Date;
     /**
      * 
-     * @type {string}
+     * @type {Date}
      * @memberof CreateMinWageDto
      */
-    'dateTo': string;
+    'dateTo': Date;
     /**
      * 
      * @type {number}
@@ -968,18 +1107,6 @@ export interface CreatePayPeriodDto {
 export interface CreatePaymentDto {
     /**
      * 
-     * @type {PaymentStatus}
-     * @memberof CreatePaymentDto
-     */
-    'status'?: PaymentStatus;
-    /**
-     * 
-     * @type {RecordFlags}
-     * @memberof CreatePaymentDto
-     */
-    'recordFlags'?: RecordFlags;
-    /**
-     * 
      * @type {string}
      * @memberof CreatePaymentDto
      */
@@ -1052,6 +1179,18 @@ export interface CreatePaymentDto {
     'funds'?: number;
     /**
      * 
+     * @type {PaymentStatus}
+     * @memberof CreatePaymentDto
+     */
+    'status'?: PaymentStatus;
+    /**
+     * 
+     * @type {RecordFlags}
+     * @memberof CreatePaymentDto
+     */
+    'recordFlags'?: RecordFlags;
+    /**
+     * 
      * @type {string}
      * @memberof CreatePaymentDto
      */
@@ -1065,12 +1204,6 @@ export interface CreatePaymentDto {
  * @interface CreatePaymentPositionDto
  */
 export interface CreatePaymentPositionDto {
-    /**
-     * 
-     * @type {RecordFlags}
-     * @memberof CreatePaymentPositionDto
-     */
-    'recordFlags'?: RecordFlags;
     /**
      * 
      * @type {string}
@@ -1107,6 +1240,12 @@ export interface CreatePaymentPositionDto {
      * @memberof CreatePaymentPositionDto
      */
     'funds'?: number;
+    /**
+     * 
+     * @type {RecordFlags}
+     * @memberof CreatePaymentPositionDto
+     */
+    'recordFlags'?: RecordFlags;
 }
 
 
@@ -1157,24 +1296,6 @@ export interface CreatePaymentTypeDto {
 export interface CreatePayrollDto {
     /**
      * 
-     * @type {RecordFlags}
-     * @memberof CreatePayrollDto
-     */
-    'recordFlags': RecordFlags;
-    /**
-     * 
-     * @type {Resource}
-     * @memberof CreatePayrollDto
-     */
-    'sourceType'?: Resource;
-    /**
-     * 
-     * @type {FixedFlags}
-     * @memberof CreatePayrollDto
-     */
-    'fixedFlags'?: FixedFlags;
-    /**
-     * 
      * @type {string}
      * @memberof CreatePayrollDto
      */
@@ -1211,16 +1332,10 @@ export interface CreatePayrollDto {
     'dateTo': Date;
     /**
      * 
-     * @type {number}
+     * @type {Resource}
      * @memberof CreatePayrollDto
      */
-    'factSum': number;
-    /**
-     * 
-     * @type {Position}
-     * @memberof CreatePayrollDto
-     */
-    'position'?: Position;
+    'sourceType'?: Resource;
     /**
      * 
      * @type {string}
@@ -1280,6 +1395,12 @@ export interface CreatePayrollDto {
      * @type {number}
      * @memberof CreatePayrollDto
      */
+    'factSum': number;
+    /**
+     * 
+     * @type {number}
+     * @memberof CreatePayrollDto
+     */
     'mask1'?: number;
     /**
      * 
@@ -1287,6 +1408,18 @@ export interface CreatePayrollDto {
      * @memberof CreatePayrollDto
      */
     'mask2'?: number;
+    /**
+     * 
+     * @type {RecordFlags}
+     * @memberof CreatePayrollDto
+     */
+    'recordFlags': RecordFlags;
+    /**
+     * 
+     * @type {FixedFlags}
+     * @memberof CreatePayrollDto
+     */
+    'fixedFlags'?: FixedFlags;
     /**
      * 
      * @type {object}
@@ -1328,16 +1461,16 @@ export interface CreatePersonDto {
     'lastName': string;
     /**
      * 
-     * @type {object}
-     * @memberof CreatePersonDto
-     */
-    'middleName'?: object | null;
-    /**
-     * 
      * @type {string}
      * @memberof CreatePersonDto
      */
-    'birthDate'?: string | null;
+    'middleName'?: string | null;
+    /**
+     * 
+     * @type {Date}
+     * @memberof CreatePersonDto
+     */
+    'birthDate'?: Date | null;
     /**
      * 
      * @type {string}
@@ -1346,30 +1479,24 @@ export interface CreatePersonDto {
     'taxId': string;
     /**
      * 
+     * @type {Gender}
+     * @memberof CreatePersonDto
+     */
+    'gender'?: Gender;
+    /**
+     * 
      * @type {string}
      * @memberof CreatePersonDto
      */
-    'gender'?: CreatePersonDtoGenderEnum | null;
+    'phone'?: string | null;
     /**
      * 
-     * @type {object}
+     * @type {string}
      * @memberof CreatePersonDto
      */
-    'phone'?: object | null;
-    /**
-     * 
-     * @type {object}
-     * @memberof CreatePersonDto
-     */
-    'email'?: object | null;
+    'email'?: string | null;
 }
 
-export const CreatePersonDtoGenderEnum = {
-    Male: 'male',
-    Female: 'female'
-} as const;
-
-export type CreatePersonDtoGenderEnum = typeof CreatePersonDtoGenderEnum[keyof typeof CreatePersonDtoGenderEnum];
 
 /**
  * 
@@ -1431,7 +1558,7 @@ export interface CreatePositionHistoryDto {
      * @type {string}
      * @memberof CreatePositionHistoryDto
      */
-    'positionId'?: string;
+    'positionId': string;
     /**
      * 
      * @type {Date}
@@ -1489,16 +1616,16 @@ export interface CreatePositionHistoryDto {
 export interface CreateRoleDto {
     /**
      * 
-     * @type {RoleType}
-     * @memberof CreateRoleDto
-     */
-    'type': RoleType;
-    /**
-     * 
      * @type {string}
      * @memberof CreateRoleDto
      */
     'name': string;
+    /**
+     * 
+     * @type {RoleType}
+     * @memberof CreateRoleDto
+     */
+    'type': RoleType;
 }
 
 
@@ -1510,10 +1637,34 @@ export interface CreateRoleDto {
 export interface CreateTaskDto {
     /**
      * 
+     * @type {string}
+     * @memberof CreateTaskDto
+     */
+    'companyId': string;
+    /**
+     * 
      * @type {TaskType}
      * @memberof CreateTaskDto
      */
     'type': TaskType;
+    /**
+     * 
+     * @type {Date}
+     * @memberof CreateTaskDto
+     */
+    'dateFrom'?: Date;
+    /**
+     * 
+     * @type {Date}
+     * @memberof CreateTaskDto
+     */
+    'dateTo'?: Date;
+    /**
+     * 
+     * @type {number}
+     * @memberof CreateTaskDto
+     */
+    'sequenceNumber': number;
     /**
      * 
      * @type {TaskStatus}
@@ -1525,31 +1676,7 @@ export interface CreateTaskDto {
      * @type {string}
      * @memberof CreateTaskDto
      */
-    'companyId': string;
-    /**
-     * 
-     * @type {Date}
-     * @memberof CreateTaskDto
-     */
-    'dateFrom': Date;
-    /**
-     * 
-     * @type {Date}
-     * @memberof CreateTaskDto
-     */
-    'dateTo': Date;
-    /**
-     * 
-     * @type {number}
-     * @memberof CreateTaskDto
-     */
-    'sequenceNumber': number;
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateTaskDto
-     */
-    'entityId': string | null;
+    'entityId'?: string | null;
 }
 
 
@@ -1588,7 +1715,7 @@ export interface CreateUserDto {
      * @type {string}
      * @memberof CreateUserDto
      */
-    'roleId': string;
+    'roleId'?: string;
 }
 /**
  * 
@@ -1623,10 +1750,10 @@ export interface CreateUserRoleDto {
 export interface CreateWorkTimeNormDto {
     /**
      * 
-     * @type {WorkTimeNormType}
+     * @type {string}
      * @memberof CreateWorkTimeNormDto
      */
-    'type': WorkTimeNormType;
+    'code'?: string;
     /**
      * 
      * @type {string}
@@ -1638,13 +1765,13 @@ export interface CreateWorkTimeNormDto {
      * @type {string}
      * @memberof CreateWorkTimeNormDto
      */
-    'code'?: string;
+    'description'?: string;
     /**
      * 
-     * @type {string}
+     * @type {WorkTimeNormType}
      * @memberof CreateWorkTimeNormDto
      */
-    'description'?: string;
+    'type': WorkTimeNormType;
     /**
      * 
      * @type {Date}
@@ -1796,6 +1923,31 @@ export interface DepartmentEntity {
 /**
  * 
  * @export
+ * @interface DepartmentFiltersDto
+ */
+export interface DepartmentFiltersDto {
+    /**
+     * Date from range [from, to] YYYY-MM-DD
+     * @type {Array<string>}
+     * @memberof DepartmentFiltersDto
+     */
+    'dateFrom'?: Array<string>;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof DepartmentFiltersDto
+     */
+    'companyId'?: Array<string>;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof DepartmentFiltersDto
+     */
+    'parentDepartmentId'?: Array<string>;
+}
+/**
+ * 
+ * @export
  * @interface DepartmentListItemDto
  */
 export interface DepartmentListItemDto {
@@ -1819,34 +1971,34 @@ export interface DepartmentListItemDto {
     'companyId': string;
     /**
      * 
-     * @type {object}
+     * @type {string}
      * @memberof DepartmentListItemDto
      */
-    'companyName': object;
+    'companyName'?: string | null;
+    /**
+     * 
+     * @type {Date}
+     * @memberof DepartmentListItemDto
+     */
+    'dateFrom': Date;
+    /**
+     * 
+     * @type {Date}
+     * @memberof DepartmentListItemDto
+     */
+    'dateTo': Date;
     /**
      * 
      * @type {string}
      * @memberof DepartmentListItemDto
      */
-    'dateFrom': string;
+    'parentDepartmentId'?: string | null;
     /**
      * 
      * @type {string}
      * @memberof DepartmentListItemDto
      */
-    'dateTo': string;
-    /**
-     * 
-     * @type {object}
-     * @memberof DepartmentListItemDto
-     */
-    'parentDepartmentId': object;
-    /**
-     * 
-     * @type {object}
-     * @memberof DepartmentListItemDto
-     */
-    'parentDepartmentName': object;
+    'parentDepartmentName'?: string | null;
     /**
      * 
      * @type {number}
@@ -1857,21 +2009,83 @@ export interface DepartmentListItemDto {
 /**
  * 
  * @export
+ * @interface DepartmentReadDto
+ */
+export interface DepartmentReadDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof DepartmentReadDto
+     */
+    'id': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof DepartmentReadDto
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof DepartmentReadDto
+     */
+    'companyId': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof DepartmentReadDto
+     */
+    'companyName'?: string | null;
+    /**
+     * 
+     * @type {Date}
+     * @memberof DepartmentReadDto
+     */
+    'dateFrom': Date;
+    /**
+     * 
+     * @type {Date}
+     * @memberof DepartmentReadDto
+     */
+    'dateTo': Date;
+    /**
+     * 
+     * @type {string}
+     * @memberof DepartmentReadDto
+     */
+    'parentDepartmentId'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof DepartmentReadDto
+     */
+    'parentDepartmentName'?: string | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof DepartmentReadDto
+     */
+    'version': number;
+}
+/**
+ * 
+ * @export
+ * @interface DepartmentSearchDto
+ */
+export interface DepartmentSearchDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof DepartmentSearchDto
+     */
+    'name'?: string;
+}
+/**
+ * 
+ * @export
  * @interface FindAllPayPeriodDto
  */
 export interface FindAllPayPeriodDto {
-    /**
-     * 
-     * @type {boolean}
-     * @memberof FindAllPayPeriodDto
-     */
-    'relations'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof FindAllPayPeriodDto
-     */
-    'fullFieldList'?: boolean;
     /**
      * 
      * @type {string}
@@ -1890,6 +2104,18 @@ export interface FindAllPayPeriodDto {
      * @memberof FindAllPayPeriodDto
      */
     'dateTo'?: Date;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof FindAllPayPeriodDto
+     */
+    'relations'?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof FindAllPayPeriodDto
+     */
+    'fullFieldList'?: boolean;
 }
 /**
  * 
@@ -1929,10 +2155,10 @@ export interface FindAllPaymentDto {
     'paymentTypeId'?: string;
     /**
      * 
-     * @type {string}
+     * @type {PaymentStatus}
      * @memberof FindAllPaymentDto
      */
-    'status'?: FindAllPaymentDtoStatusEnum;
+    'status'?: PaymentStatus;
     /**
      * 
      * @type {boolean}
@@ -1947,14 +2173,6 @@ export interface FindAllPaymentDto {
     'withDeleted'?: boolean;
 }
 
-export const FindAllPaymentDtoStatusEnum = {
-    Draft: 'draft',
-    Submitted: 'submitted',
-    Accepted: 'accepted',
-    Paid: 'paid'
-} as const;
-
-export type FindAllPaymentDtoStatusEnum = typeof FindAllPaymentDtoStatusEnum[keyof typeof FindAllPaymentDtoStatusEnum];
 
 /**
  * 
@@ -2001,10 +2219,10 @@ export interface FindAllPaymentTypeDto {
     'methods'?: Array<string>;
     /**
      * 
-     * @type {Array<number>}
+     * @type {Array<string>}
      * @memberof FindAllPaymentTypeDto
      */
-    'ids'?: Array<number>;
+    'ids'?: Array<string>;
 }
 /**
  * 
@@ -2094,6 +2312,12 @@ export interface FindAllPositionDto {
 export interface FindAllPositionHistoryDto {
     /**
      * 
+     * @type {string}
+     * @memberof FindAllPositionHistoryDto
+     */
+    'positionId': string;
+    /**
+     * 
      * @type {Date}
      * @memberof FindAllPositionHistoryDto
      */
@@ -2116,12 +2340,6 @@ export interface FindAllPositionHistoryDto {
      * @memberof FindAllPositionHistoryDto
      */
     'relations'?: boolean;
-    /**
-     * 
-     * @type {string}
-     * @memberof FindAllPositionHistoryDto
-     */
-    'positionId': string;
 }
 /**
  * 
@@ -2162,6 +2380,12 @@ export interface FindAllTaskDto {
 export interface FindCurrentPayPeriodDto {
     /**
      * 
+     * @type {string}
+     * @memberof FindCurrentPayPeriodDto
+     */
+    'companyId'?: string;
+    /**
+     * 
      * @type {boolean}
      * @memberof FindCurrentPayPeriodDto
      */
@@ -2172,75 +2396,6 @@ export interface FindCurrentPayPeriodDto {
      * @memberof FindCurrentPayPeriodDto
      */
     'fullFieldList'?: boolean;
-    /**
-     * 
-     * @type {string}
-     * @memberof FindCurrentPayPeriodDto
-     */
-    'companyId'?: string;
-}
-/**
- * 
- * @export
- * @interface FindOnePaymentPositionDto
- */
-export interface FindOnePaymentPositionDto {
-    /**
-     * 
-     * @type {boolean}
-     * @memberof FindOnePaymentPositionDto
-     */
-    'relations'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof FindOnePaymentPositionDto
-     */
-    'withDeleted'?: boolean;
-}
-/**
- * 
- * @export
- * @interface FindOnePositionDto
- */
-export interface FindOnePositionDto {
-    /**
-     * 
-     * @type {Date}
-     * @memberof FindOnePositionDto
-     */
-    'onDate'?: Date;
-    /**
-     * 
-     * @type {Date}
-     * @memberof FindOnePositionDto
-     */
-    'onPayPeriodDate'?: Date;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof FindOnePositionDto
-     */
-    'relations'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof FindOnePositionDto
-     */
-    'withDeleted'?: boolean;
-}
-/**
- * 
- * @export
- * @interface FindOneTaskDto
- */
-export interface FindOneTaskDto {
-    /**
-     * 
-     * @type {boolean}
-     * @memberof FindOneTaskDto
-     */
-    'relations'?: boolean;
 }
 /**
  * 
@@ -2489,6 +2644,44 @@ export interface JobListItemDto {
 /**
  * 
  * @export
+ * @interface JobReadDto
+ */
+export interface JobReadDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof JobReadDto
+     */
+    'id': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof JobReadDto
+     */
+    'name': string;
+    /**
+     * 
+     * @type {number}
+     * @memberof JobReadDto
+     */
+    'version': number;
+}
+/**
+ * 
+ * @export
+ * @interface JobSearchDto
+ */
+export interface JobSearchDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof JobSearchDto
+     */
+    'name'?: string;
+}
+/**
+ * 
+ * @export
  * @interface Law
  */
 export interface Law {
@@ -2549,6 +2742,37 @@ export interface ListCompaniesDto {
 /**
  * 
  * @export
+ * @interface ListCompaniesQueryDto
+ */
+export interface ListCompaniesQueryDto {
+    /**
+     * 
+     * @type {CompanySearchDto}
+     * @memberof ListCompaniesQueryDto
+     */
+    'search'?: CompanySearchDto;
+    /**
+     * 
+     * @type {CompanyFiltersDto}
+     * @memberof ListCompaniesQueryDto
+     */
+    'filters'?: CompanyFiltersDto;
+    /**
+     * 
+     * @type {SortingDto}
+     * @memberof ListCompaniesQueryDto
+     */
+    'sorting'?: SortingDto;
+    /**
+     * 
+     * @type {PageDto}
+     * @memberof ListCompaniesQueryDto
+     */
+    'page'?: PageDto;
+}
+/**
+ * 
+ * @export
  * @interface ListDepartmentsDto
  */
 export interface ListDepartmentsDto {
@@ -2568,6 +2792,37 @@ export interface ListDepartmentsDto {
 /**
  * 
  * @export
+ * @interface ListDepartmentsQueryDto
+ */
+export interface ListDepartmentsQueryDto {
+    /**
+     * 
+     * @type {DepartmentSearchDto}
+     * @memberof ListDepartmentsQueryDto
+     */
+    'search'?: DepartmentSearchDto;
+    /**
+     * 
+     * @type {DepartmentFiltersDto}
+     * @memberof ListDepartmentsQueryDto
+     */
+    'filters'?: DepartmentFiltersDto;
+    /**
+     * 
+     * @type {SortingDto}
+     * @memberof ListDepartmentsQueryDto
+     */
+    'sorting'?: SortingDto;
+    /**
+     * 
+     * @type {PageDto}
+     * @memberof ListDepartmentsQueryDto
+     */
+    'page'?: PageDto;
+}
+/**
+ * 
+ * @export
  * @interface ListJobsDto
  */
 export interface ListJobsDto {
@@ -2583,6 +2838,31 @@ export interface ListJobsDto {
      * @memberof ListJobsDto
      */
     'page': PageMetaDto;
+}
+/**
+ * 
+ * @export
+ * @interface ListJobsQueryDto
+ */
+export interface ListJobsQueryDto {
+    /**
+     * 
+     * @type {JobSearchDto}
+     * @memberof ListJobsQueryDto
+     */
+    'search'?: JobSearchDto;
+    /**
+     * 
+     * @type {SortingDto}
+     * @memberof ListJobsQueryDto
+     */
+    'sorting'?: SortingDto;
+    /**
+     * 
+     * @type {PageDto}
+     * @memberof ListJobsQueryDto
+     */
+    'page'?: PageDto;
 }
 /**
  * 
@@ -4045,10 +4325,10 @@ export interface PersonListItemDto {
     'lastName': string;
     /**
      * 
-     * @type {object}
+     * @type {string}
      * @memberof PersonListItemDto
      */
-    'middleName': object | null;
+    'middleName'?: string | null;
     /**
      * 
      * @type {string}
@@ -4057,42 +4337,36 @@ export interface PersonListItemDto {
     'fullName': string;
     /**
      * 
-     * @type {string}
+     * @type {Date}
      * @memberof PersonListItemDto
      */
-    'birthDate': string | null;
-    /**
-     * 
-     * @type {object}
-     * @memberof PersonListItemDto
-     */
-    'taxId': object | null;
+    'birthDate'?: Date | null;
     /**
      * 
      * @type {string}
      * @memberof PersonListItemDto
      */
-    'gender': PersonListItemDtoGenderEnum | null;
+    'taxId'?: string | null;
     /**
      * 
-     * @type {object}
+     * @type {Gender}
      * @memberof PersonListItemDto
      */
-    'phone': object | null;
+    'gender'?: Gender;
     /**
      * 
-     * @type {object}
+     * @type {string}
      * @memberof PersonListItemDto
      */
-    'email': object | null;
+    'phone'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof PersonListItemDto
+     */
+    'email'?: string | null;
 }
 
-export const PersonListItemDtoGenderEnum = {
-    Male: 'male',
-    Female: 'female'
-} as const;
-
-export type PersonListItemDtoGenderEnum = typeof PersonListItemDtoGenderEnum[keyof typeof PersonListItemDtoGenderEnum];
 
 /**
  * 
@@ -4120,10 +4394,10 @@ export interface PersonReadDto {
     'lastName': string;
     /**
      * 
-     * @type {object}
+     * @type {string}
      * @memberof PersonReadDto
      */
-    'middleName': object | null;
+    'middleName'?: string | null;
     /**
      * 
      * @type {string}
@@ -4132,34 +4406,34 @@ export interface PersonReadDto {
     'fullName': string;
     /**
      * 
-     * @type {string}
+     * @type {Date}
      * @memberof PersonReadDto
      */
-    'birthDate': string | null;
-    /**
-     * 
-     * @type {object}
-     * @memberof PersonReadDto
-     */
-    'taxId': object | null;
+    'birthDate'?: Date | null;
     /**
      * 
      * @type {string}
      * @memberof PersonReadDto
      */
-    'gender': PersonReadDtoGenderEnum | null;
+    'taxId'?: string | null;
     /**
      * 
-     * @type {object}
+     * @type {Gender}
      * @memberof PersonReadDto
      */
-    'phone': object | null;
+    'gender'?: Gender;
     /**
      * 
-     * @type {object}
+     * @type {string}
      * @memberof PersonReadDto
      */
-    'email': object | null;
+    'phone'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof PersonReadDto
+     */
+    'email'?: string | null;
     /**
      * 
      * @type {number}
@@ -4168,12 +4442,6 @@ export interface PersonReadDto {
     'version': number;
 }
 
-export const PersonReadDtoGenderEnum = {
-    Male: 'male',
-    Female: 'female'
-} as const;
-
-export type PersonReadDtoGenderEnum = typeof PersonReadDtoGenderEnum[keyof typeof PersonReadDtoGenderEnum];
 
 /**
  * 
@@ -5377,28 +5645,28 @@ export interface UpdateCompanyDto {
     'paymentSchedule'?: UpdateCompanyDtoPaymentScheduleEnum | null;
     /**
      * 
-     * @type {string}
+     * @type {Date}
      * @memberof UpdateCompanyDto
      */
-    'dateFrom'?: string;
+    'dateFrom'?: Date;
     /**
      * 
-     * @type {string}
+     * @type {Date}
      * @memberof UpdateCompanyDto
      */
-    'dateTo'?: string;
+    'dateTo'?: Date;
     /**
      * 
-     * @type {string}
+     * @type {Date}
      * @memberof UpdateCompanyDto
      */
-    'payPeriod'?: string;
+    'payPeriod'?: Date;
     /**
      * 
-     * @type {string}
+     * @type {Date}
      * @memberof UpdateCompanyDto
      */
-    'checkDate'?: string;
+    'checkDate'?: Date;
 }
 
 export const UpdateCompanyDtoPaymentScheduleEnum = {
@@ -5429,22 +5697,22 @@ export interface UpdateDepartmentDto {
     'companyId'?: string;
     /**
      * 
-     * @type {string}
+     * @type {Date}
      * @memberof UpdateDepartmentDto
      */
-    'dateFrom'?: string;
+    'dateFrom'?: Date;
+    /**
+     * 
+     * @type {Date}
+     * @memberof UpdateDepartmentDto
+     */
+    'dateTo'?: Date;
     /**
      * 
      * @type {string}
      * @memberof UpdateDepartmentDto
      */
-    'dateTo'?: string;
-    /**
-     * 
-     * @type {object}
-     * @memberof UpdateDepartmentDto
-     */
-    'parentDepartmentId'?: object | null;
+    'parentDepartmentId'?: string | null;
 }
 /**
  * 
@@ -5467,16 +5735,16 @@ export interface UpdateJobDto {
 export interface UpdateMinWageDto {
     /**
      * 
-     * @type {string}
+     * @type {Date}
      * @memberof UpdateMinWageDto
      */
-    'dateFrom'?: string;
+    'dateFrom'?: Date;
     /**
      * 
-     * @type {string}
+     * @type {Date}
      * @memberof UpdateMinWageDto
      */
-    'dateTo'?: string;
+    'dateTo'?: Date;
     /**
      * 
      * @type {number}
@@ -5739,18 +6007,6 @@ export interface UpdatePayPeriodDto {
 export interface UpdatePaymentDto {
     /**
      * 
-     * @type {PaymentStatus}
-     * @memberof UpdatePaymentDto
-     */
-    'status'?: PaymentStatus;
-    /**
-     * 
-     * @type {RecordFlags}
-     * @memberof UpdatePaymentDto
-     */
-    'recordFlags'?: RecordFlags;
-    /**
-     * 
      * @type {string}
      * @memberof UpdatePaymentDto
      */
@@ -5823,6 +6079,18 @@ export interface UpdatePaymentDto {
     'funds'?: number;
     /**
      * 
+     * @type {PaymentStatus}
+     * @memberof UpdatePaymentDto
+     */
+    'status'?: PaymentStatus;
+    /**
+     * 
+     * @type {RecordFlags}
+     * @memberof UpdatePaymentDto
+     */
+    'recordFlags'?: RecordFlags;
+    /**
+     * 
      * @type {string}
      * @memberof UpdatePaymentDto
      */
@@ -5836,12 +6104,6 @@ export interface UpdatePaymentDto {
  * @interface UpdatePaymentPositionDto
  */
 export interface UpdatePaymentPositionDto {
-    /**
-     * 
-     * @type {RecordFlags}
-     * @memberof UpdatePaymentPositionDto
-     */
-    'recordFlags'?: RecordFlags;
     /**
      * 
      * @type {string}
@@ -5878,6 +6140,12 @@ export interface UpdatePaymentPositionDto {
      * @memberof UpdatePaymentPositionDto
      */
     'funds'?: number;
+    /**
+     * 
+     * @type {RecordFlags}
+     * @memberof UpdatePaymentPositionDto
+     */
+    'recordFlags'?: RecordFlags;
 }
 
 
@@ -5928,24 +6196,6 @@ export interface UpdatePaymentTypeDto {
 export interface UpdatePayrollDto {
     /**
      * 
-     * @type {Resource}
-     * @memberof UpdatePayrollDto
-     */
-    'sourceType'?: Resource;
-    /**
-     * 
-     * @type {RecordFlags}
-     * @memberof UpdatePayrollDto
-     */
-    'recordFlags'?: RecordFlags;
-    /**
-     * 
-     * @type {FixedFlags}
-     * @memberof UpdatePayrollDto
-     */
-    'fixedFlags'?: FixedFlags;
-    /**
-     * 
      * @type {string}
      * @memberof UpdatePayrollDto
      */
@@ -5980,6 +6230,12 @@ export interface UpdatePayrollDto {
      * @memberof UpdatePayrollDto
      */
     'dateTo'?: Date;
+    /**
+     * 
+     * @type {Resource}
+     * @memberof UpdatePayrollDto
+     */
+    'sourceType'?: Resource;
     /**
      * 
      * @type {string}
@@ -6054,6 +6310,18 @@ export interface UpdatePayrollDto {
     'mask2'?: number;
     /**
      * 
+     * @type {RecordFlags}
+     * @memberof UpdatePayrollDto
+     */
+    'recordFlags'?: RecordFlags;
+    /**
+     * 
+     * @type {FixedFlags}
+     * @memberof UpdatePayrollDto
+     */
+    'fixedFlags'?: FixedFlags;
+    /**
+     * 
      * @type {object}
      * @memberof UpdatePayrollDto
      */
@@ -6093,16 +6361,16 @@ export interface UpdatePersonDto {
     'lastName'?: string;
     /**
      * 
-     * @type {object}
-     * @memberof UpdatePersonDto
-     */
-    'middleName'?: object | null;
-    /**
-     * 
      * @type {string}
      * @memberof UpdatePersonDto
      */
-    'birthDate'?: string | null;
+    'middleName'?: string | null;
+    /**
+     * 
+     * @type {Date}
+     * @memberof UpdatePersonDto
+     */
+    'birthDate'?: Date | null;
     /**
      * 
      * @type {string}
@@ -6111,30 +6379,24 @@ export interface UpdatePersonDto {
     'taxId'?: string;
     /**
      * 
+     * @type {Gender}
+     * @memberof UpdatePersonDto
+     */
+    'gender'?: Gender;
+    /**
+     * 
      * @type {string}
      * @memberof UpdatePersonDto
      */
-    'gender'?: UpdatePersonDtoGenderEnum | null;
+    'phone'?: string | null;
     /**
      * 
-     * @type {object}
+     * @type {string}
      * @memberof UpdatePersonDto
      */
-    'phone'?: object | null;
-    /**
-     * 
-     * @type {object}
-     * @memberof UpdatePersonDto
-     */
-    'email'?: object | null;
+    'email'?: string | null;
 }
 
-export const UpdatePersonDtoGenderEnum = {
-    Male: 'male',
-    Female: 'female'
-} as const;
-
-export type UpdatePersonDtoGenderEnum = typeof UpdatePersonDtoGenderEnum[keyof typeof UpdatePersonDtoGenderEnum];
 
 /**
  * 
@@ -6254,16 +6516,16 @@ export interface UpdatePositionHistoryDto {
 export interface UpdateRoleDto {
     /**
      * 
-     * @type {RoleType}
-     * @memberof UpdateRoleDto
-     */
-    'type'?: RoleType;
-    /**
-     * 
      * @type {string}
      * @memberof UpdateRoleDto
      */
     'name'?: string;
+    /**
+     * 
+     * @type {RoleType}
+     * @memberof UpdateRoleDto
+     */
+    'type'?: RoleType;
 }
 
 
@@ -6275,22 +6537,16 @@ export interface UpdateRoleDto {
 export interface UpdateTaskDto {
     /**
      * 
-     * @type {TaskType}
-     * @memberof UpdateTaskDto
-     */
-    'type'?: TaskType;
-    /**
-     * 
-     * @type {TaskStatus}
-     * @memberof UpdateTaskDto
-     */
-    'status'?: TaskStatus;
-    /**
-     * 
      * @type {string}
      * @memberof UpdateTaskDto
      */
     'companyId'?: string;
+    /**
+     * 
+     * @type {TaskType}
+     * @memberof UpdateTaskDto
+     */
+    'type'?: TaskType;
     /**
      * 
      * @type {Date}
@@ -6311,6 +6567,12 @@ export interface UpdateTaskDto {
     'sequenceNumber'?: number;
     /**
      * 
+     * @type {TaskStatus}
+     * @memberof UpdateTaskDto
+     */
+    'status'?: TaskStatus;
+    /**
+     * 
      * @type {string}
      * @memberof UpdateTaskDto
      */
@@ -6324,48 +6586,6 @@ export interface UpdateTaskDto {
  * @interface UpdateUserDto
  */
 export interface UpdateUserDto {
-    /**
-     * 
-     * @type {Date}
-     * @memberof UpdateUserDto
-     */
-    'createdDate'?: Date;
-    /**
-     * 
-     * @type {string}
-     * @memberof UpdateUserDto
-     */
-    'createdUserId'?: string | null;
-    /**
-     * 
-     * @type {Date}
-     * @memberof UpdateUserDto
-     */
-    'updatedDate'?: Date;
-    /**
-     * 
-     * @type {string}
-     * @memberof UpdateUserDto
-     */
-    'updatedUserId'?: string | null;
-    /**
-     * 
-     * @type {Date}
-     * @memberof UpdateUserDto
-     */
-    'deletedDate'?: Date | null;
-    /**
-     * 
-     * @type {string}
-     * @memberof UpdateUserDto
-     */
-    'deletedUserId'?: string | null;
-    /**
-     * 
-     * @type {number}
-     * @memberof UpdateUserDto
-     */
-    'version'?: number;
     /**
      * 
      * @type {string}
@@ -6389,13 +6609,7 @@ export interface UpdateUserDto {
      * @type {string}
      * @memberof UpdateUserDto
      */
-    'passwordHash'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof UpdateUserDto
-     */
-    'refreshToken'?: string | null;
+    'language'?: string | null;
     /**
      * 
      * @type {boolean}
@@ -6407,7 +6621,7 @@ export interface UpdateUserDto {
      * @type {string}
      * @memberof UpdateUserDto
      */
-    'language'?: string | null;
+    'refreshToken'?: string | null;
 }
 /**
  * 
@@ -6442,10 +6656,10 @@ export interface UpdateUserRoleDto {
 export interface UpdateWorkTimeNormDto {
     /**
      * 
-     * @type {WorkTimeNormType}
+     * @type {string}
      * @memberof UpdateWorkTimeNormDto
      */
-    'type'?: WorkTimeNormType;
+    'code'?: string;
     /**
      * 
      * @type {string}
@@ -6457,13 +6671,13 @@ export interface UpdateWorkTimeNormDto {
      * @type {string}
      * @memberof UpdateWorkTimeNormDto
      */
-    'code'?: string;
+    'description'?: string;
     /**
      * 
-     * @type {string}
+     * @type {WorkTimeNormType}
      * @memberof UpdateWorkTimeNormDto
      */
-    'description'?: string;
+    'type'?: WorkTimeNormType;
     /**
      * 
      * @type {Date}
@@ -7365,13 +7579,13 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
-         * @param {object} body 
+         * @param {ListCompaniesQueryDto} listCompaniesQueryDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        companyFindAll: async (body: object, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'body' is not null or undefined
-            assertParamExists('companyFindAll', 'body', body)
+        companyFindAll: async (listCompaniesQueryDto: ListCompaniesQueryDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'listCompaniesQueryDto' is not null or undefined
+            assertParamExists('companyFindAll', 'listCompaniesQueryDto', listCompaniesQueryDto)
             const localVarPath = `/api/companies/list`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -7395,7 +7609,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(body, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(listCompaniesQueryDto, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -7684,13 +7898,13 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
-         * @param {object} body 
+         * @param {ListDepartmentsQueryDto} listDepartmentsQueryDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        departmentFindAll: async (body: object, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'body' is not null or undefined
-            assertParamExists('departmentFindAll', 'body', body)
+        departmentFindAll: async (listDepartmentsQueryDto: ListDepartmentsQueryDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'listDepartmentsQueryDto' is not null or undefined
+            assertParamExists('departmentFindAll', 'listDepartmentsQueryDto', listDepartmentsQueryDto)
             const localVarPath = `/api/departments/list`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -7714,7 +7928,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(body, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(listDepartmentsQueryDto, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -7802,7 +8016,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
-         * @summary Soft delete a department
+         * @summary Restore a department
          * @param {string} id 
          * @param {number} version 
          * @param {*} [options] Override http request option.
@@ -7932,13 +8146,13 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
-         * @param {object} body 
+         * @param {ListJobsQueryDto} listJobsQueryDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        jobFindAll: async (body: object, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'body' is not null or undefined
-            assertParamExists('jobFindAll', 'body', body)
+        jobFindAll: async (listJobsQueryDto: ListJobsQueryDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'listJobsQueryDto' is not null or undefined
+            assertParamExists('jobFindAll', 'listJobsQueryDto', listJobsQueryDto)
             const localVarPath = `/api/jobs/list`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -7962,7 +8176,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(body, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(listJobsQueryDto, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -8050,7 +8264,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
-         * @summary Soft delete a job
+         * @summary Restore a job
          * @param {string} id 
          * @param {number} version 
          * @param {*} [options] Override http request option.
@@ -8525,7 +8739,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
-         * @summary Update a Pay Fund record
+         * @summary Soft delete a Pay Fund record
          * @param {string} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -8973,10 +9187,12 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         /**
          * 
          * @param {string} id 
+         * @param {boolean} [relations] 
+         * @param {boolean} [fullFieldList] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        payPeriodFindOne: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        payPeriodFindOne: async (id: string, relations?: boolean, fullFieldList?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('payPeriodFindOne', 'id', id)
             const localVarPath = `/api/pay-periods/{id}`
@@ -8995,6 +9211,14 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (relations !== undefined) {
+                localVarQueryParameter['relations'] = relations;
+            }
+
+            if (fullFieldList !== undefined) {
+                localVarQueryParameter['fullFieldList'] = fullFieldList;
+            }
 
 
     
@@ -9227,15 +9451,14 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         /**
          * 
          * @param {string} id 
-         * @param {FindOnePaymentPositionDto} findOnePaymentPositionDto 
+         * @param {boolean} [relations] 
+         * @param {boolean} [withDeleted] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        paymentPositionFindOne: async (id: string, findOnePaymentPositionDto: FindOnePaymentPositionDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        paymentPositionFindOne: async (id: string, relations?: boolean, withDeleted?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('paymentPositionFindOne', 'id', id)
-            // verify required parameter 'findOnePaymentPositionDto' is not null or undefined
-            assertParamExists('paymentPositionFindOne', 'findOnePaymentPositionDto', findOnePaymentPositionDto)
             const localVarPath = `/api/payment-positions/{id}`
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -9253,14 +9476,19 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
+            if (relations !== undefined) {
+                localVarQueryParameter['relations'] = relations;
+            }
+
+            if (withDeleted !== undefined) {
+                localVarQueryParameter['withDeleted'] = withDeleted;
+            }
+
 
     
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(findOnePaymentPositionDto, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -9645,10 +9873,12 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         /**
          * 
          * @param {string} id 
+         * @param {boolean} [relations] 
+         * @param {boolean} [withDeleted] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        paymentsFindOne: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        paymentsFindOne: async (id: string, relations?: boolean, withDeleted?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('paymentsFindOne', 'id', id)
             const localVarPath = `/api/payments/{id}`
@@ -9667,6 +9897,14 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (relations !== undefined) {
+                localVarQueryParameter['relations'] = relations;
+            }
+
+            if (withDeleted !== undefined) {
+                localVarQueryParameter['withDeleted'] = withDeleted;
+            }
 
 
     
@@ -10154,23 +10392,14 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
-         * @param {string} [firstName] 
-         * @param {string} [lastName] 
-         * @param {string} [middleName] 
-         * @param {string} [taxId] 
-         * @param {string} [phone] 
-         * @param {string} [email] 
-         * @param {Array<string>} [birthDate] Birthday range [from, to] YYYY-MM-DD
-         * @param {Array<PersonFindAllGenderEnum>} [gender] 
-         * @param {string} [field] 
-         * @param {PersonFindAllOrderEnum} [order] 
-         * @param {number} [page] Page number
-         * @param {number} [limit] Page size
+         * @param {ListPersonsQueryDto} listPersonsQueryDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        personFindAll: async (firstName?: string, lastName?: string, middleName?: string, taxId?: string, phone?: string, email?: string, birthDate?: Array<string>, gender?: Array<PersonFindAllGenderEnum>, field?: string, order?: PersonFindAllOrderEnum, page?: number, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/api/persons`;
+        personFindAll: async (listPersonsQueryDto: ListPersonsQueryDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'listPersonsQueryDto' is not null or undefined
+            assertParamExists('personFindAll', 'listPersonsQueryDto', listPersonsQueryDto)
+            const localVarPath = `/api/persons/list`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -10178,7 +10407,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
                 baseOptions = configuration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -10186,59 +10415,14 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
-            if (firstName !== undefined) {
-                localVarQueryParameter['firstName'] = firstName;
-            }
-
-            if (lastName !== undefined) {
-                localVarQueryParameter['lastName'] = lastName;
-            }
-
-            if (middleName !== undefined) {
-                localVarQueryParameter['middleName'] = middleName;
-            }
-
-            if (taxId !== undefined) {
-                localVarQueryParameter['taxId'] = taxId;
-            }
-
-            if (phone !== undefined) {
-                localVarQueryParameter['phone'] = phone;
-            }
-
-            if (email !== undefined) {
-                localVarQueryParameter['email'] = email;
-            }
-
-            if (birthDate) {
-                localVarQueryParameter['birthDate'] = birthDate;
-            }
-
-            if (gender) {
-                localVarQueryParameter['gender'] = gender;
-            }
-
-            if (field !== undefined) {
-                localVarQueryParameter['field'] = field;
-            }
-
-            if (order !== undefined) {
-                localVarQueryParameter['order'] = order;
-            }
-
-            if (page !== undefined) {
-                localVarQueryParameter['page'] = page;
-            }
-
-            if (limit !== undefined) {
-                localVarQueryParameter['limit'] = limit;
-            }
-
 
     
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(listPersonsQueryDto, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -10295,8 +10479,9 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             assertParamExists('personRemove', 'id', id)
             // verify required parameter 'version' is not null or undefined
             assertParamExists('personRemove', 'version', version)
-            const localVarPath = `/api/persons/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            const localVarPath = `/api/persons/{id}/{version}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)))
+                .replace(`{${"version"}}`, encodeURIComponent(String(version)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -10311,10 +10496,6 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            if (version !== undefined) {
-                localVarQueryParameter['version'] = version;
-            }
 
 
     
@@ -10385,8 +10566,9 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             assertParamExists('personUpdate', 'version', version)
             // verify required parameter 'updatePersonDto' is not null or undefined
             assertParamExists('personUpdate', 'updatePersonDto', updatePersonDto)
-            const localVarPath = `/api/persons/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            const localVarPath = `/api/persons/{id}/{version}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)))
+                .replace(`{${"version"}}`, encodeURIComponent(String(version)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -10401,10 +10583,6 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            if (version !== undefined) {
-                localVarQueryParameter['version'] = version;
-            }
 
 
     
@@ -10541,10 +10719,11 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         /**
          * 
          * @param {string} id 
+         * @param {boolean} [relations] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        positionHistoryFindOne: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        positionHistoryFindOne: async (id: string, relations?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('positionHistoryFindOne', 'id', id)
             const localVarPath = `/api/position-history/{id}`
@@ -10563,6 +10742,10 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (relations !== undefined) {
+                localVarQueryParameter['relations'] = relations;
+            }
 
 
     
@@ -10825,15 +11008,16 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         /**
          * 
          * @param {string} id 
-         * @param {FindOnePositionDto} findOnePositionDto 
+         * @param {Date} [onDate] 
+         * @param {Date} [onPayPeriodDate] 
+         * @param {boolean} [relations] 
+         * @param {boolean} [withDeleted] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        positionsFindOne: async (id: string, findOnePositionDto: FindOnePositionDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        positionsFindOne: async (id: string, onDate?: Date, onPayPeriodDate?: Date, relations?: boolean, withDeleted?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('positionsFindOne', 'id', id)
-            // verify required parameter 'findOnePositionDto' is not null or undefined
-            assertParamExists('positionsFindOne', 'findOnePositionDto', findOnePositionDto)
             const localVarPath = `/api/positions/{id}`
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -10851,14 +11035,31 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
+            if (onDate !== undefined) {
+                localVarQueryParameter['onDate'] = (onDate as any instanceof Date) ?
+                    (onDate as any).toISOString().substring(0,10) :
+                    onDate;
+            }
+
+            if (onPayPeriodDate !== undefined) {
+                localVarQueryParameter['onPayPeriodDate'] = (onPayPeriodDate as any instanceof Date) ?
+                    (onPayPeriodDate as any).toISOString().substring(0,10) :
+                    onPayPeriodDate;
+            }
+
+            if (relations !== undefined) {
+                localVarQueryParameter['relations'] = relations;
+            }
+
+            if (withDeleted !== undefined) {
+                localVarQueryParameter['withDeleted'] = withDeleted;
+            }
+
 
     
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(findOnePositionDto, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -11279,15 +11480,13 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         /**
          * 
          * @param {string} id 
-         * @param {FindOneTaskDto} findOneTaskDto 
+         * @param {boolean} [relations] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        tasksFindOne: async (id: string, findOneTaskDto: FindOneTaskDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        tasksFindOne: async (id: string, relations?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('tasksFindOne', 'id', id)
-            // verify required parameter 'findOneTaskDto' is not null or undefined
-            assertParamExists('tasksFindOne', 'findOneTaskDto', findOneTaskDto)
             const localVarPath = `/api/tasks/{id}`
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -11305,14 +11504,15 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
+            if (relations !== undefined) {
+                localVarQueryParameter['relations'] = relations;
+            }
+
 
     
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(findOneTaskDto, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -11668,10 +11868,13 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         /**
          * 
          * @summary List user roles
+         * @param {string} [userId] 
+         * @param {boolean} [relations] 
+         * @param {boolean} [withDeleted] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        userRoleFindAll: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        userRoleFindAll: async (userId?: string, relations?: boolean, withDeleted?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/api/user-roles`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -11687,6 +11890,18 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (userId !== undefined) {
+                localVarQueryParameter['userId'] = userId;
+            }
+
+            if (relations !== undefined) {
+                localVarQueryParameter['relations'] = relations;
+            }
+
+            if (withDeleted !== undefined) {
+                localVarQueryParameter['withDeleted'] = withDeleted;
+            }
 
 
     
@@ -11739,18 +11954,14 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
-         * @param {string} userId 
          * @param {any} roleType 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        userRoleHasGlobalRole: async (userId: string, roleType: any, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'userId' is not null or undefined
-            assertParamExists('userRoleHasGlobalRole', 'userId', userId)
+        userRoleHasGlobalRole: async (roleType: any, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'roleType' is not null or undefined
             assertParamExists('userRoleHasGlobalRole', 'roleType', roleType)
             const localVarPath = `/api/user-roles/has-global-role/{roleType}`
-                .replace(`{${"userId"}}`, encodeURIComponent(String(userId)))
                 .replace(`{${"roleType"}}`, encodeURIComponent(String(roleType)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -12036,15 +12247,13 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         /**
          * 
          * @param {string} id 
-         * @param {FindWorkTimeNormDto} findWorkTimeNormDto 
+         * @param {boolean} [relations] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        workTimeNormFindOne: async (id: string, findWorkTimeNormDto: FindWorkTimeNormDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        workTimeNormFindOne: async (id: string, relations?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('workTimeNormFindOne', 'id', id)
-            // verify required parameter 'findWorkTimeNormDto' is not null or undefined
-            assertParamExists('workTimeNormFindOne', 'findWorkTimeNormDto', findWorkTimeNormDto)
             const localVarPath = `/api/work-time-norm/{id}`
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -12062,14 +12271,15 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
+            if (relations !== undefined) {
+                localVarQueryParameter['relations'] = relations;
+            }
+
 
     
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(findWorkTimeNormDto, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -12323,7 +12533,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async companyCreate(createCompanyDto: CreateCompanyDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CompanyEntity>> {
+        async companyCreate(createCompanyDto: CreateCompanyDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.companyCreate(createCompanyDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.companyCreate']?.[localVarOperationServerIndex]?.url;
@@ -12331,12 +12541,12 @@ export const DefaultApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @param {object} body 
+         * @param {ListCompaniesQueryDto} listCompaniesQueryDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async companyFindAll(body: object, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ListCompaniesDto>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.companyFindAll(body, options);
+        async companyFindAll(listCompaniesQueryDto: ListCompaniesQueryDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ListCompaniesDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.companyFindAll(listCompaniesQueryDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.companyFindAll']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -12346,7 +12556,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async companyFindLast(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CompanyEntity>> {
+        async companyFindLast(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CompanyReadDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.companyFindLast(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.companyFindLast']?.[localVarOperationServerIndex]?.url;
@@ -12358,7 +12568,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async companyFindOne(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CompanyEntity>> {
+        async companyFindOne(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CompanyReadDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.companyFindOne(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.companyFindOne']?.[localVarOperationServerIndex]?.url;
@@ -12372,7 +12582,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async companyRemove(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CompanyEntity>> {
+        async companyRemove(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.companyRemove(id, version, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.companyRemove']?.[localVarOperationServerIndex]?.url;
@@ -12386,7 +12596,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async companyRestore(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CompanyEntity>> {
+        async companyRestore(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.companyRestore(id, version, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.companyRestore']?.[localVarOperationServerIndex]?.url;
@@ -12414,7 +12624,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async companyUpdate(id: string, version: number, updateCompanyDto: UpdateCompanyDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CompanyEntity>> {
+        async companyUpdate(id: string, version: number, updateCompanyDto: UpdateCompanyDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.companyUpdate(id, version, updateCompanyDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.companyUpdate']?.[localVarOperationServerIndex]?.url;
@@ -12427,7 +12637,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async departmentCreate(createDepartmentDto: CreateDepartmentDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DepartmentEntity>> {
+        async departmentCreate(createDepartmentDto: CreateDepartmentDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.departmentCreate(createDepartmentDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.departmentCreate']?.[localVarOperationServerIndex]?.url;
@@ -12435,12 +12645,12 @@ export const DefaultApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @param {object} body 
+         * @param {ListDepartmentsQueryDto} listDepartmentsQueryDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async departmentFindAll(body: object, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ListDepartmentsDto>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.departmentFindAll(body, options);
+        async departmentFindAll(listDepartmentsQueryDto: ListDepartmentsQueryDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ListDepartmentsDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.departmentFindAll(listDepartmentsQueryDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.departmentFindAll']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -12451,7 +12661,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async departmentFindOne(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DepartmentEntity>> {
+        async departmentFindOne(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DepartmentReadDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.departmentFindOne(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.departmentFindOne']?.[localVarOperationServerIndex]?.url;
@@ -12465,7 +12675,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async departmentRemove(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DepartmentEntity>> {
+        async departmentRemove(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.departmentRemove(id, version, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.departmentRemove']?.[localVarOperationServerIndex]?.url;
@@ -12473,13 +12683,13 @@ export const DefaultApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary Soft delete a department
+         * @summary Restore a department
          * @param {string} id 
          * @param {number} version 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async departmentRestore(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DepartmentEntity>> {
+        async departmentRestore(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.departmentRestore(id, version, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.departmentRestore']?.[localVarOperationServerIndex]?.url;
@@ -12494,7 +12704,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async departmentUpdate(id: string, version: number, updateDepartmentDto: UpdateDepartmentDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DepartmentEntity>> {
+        async departmentUpdate(id: string, version: number, updateDepartmentDto: UpdateDepartmentDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.departmentUpdate(id, version, updateDepartmentDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.departmentUpdate']?.[localVarOperationServerIndex]?.url;
@@ -12507,7 +12717,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async jobCreate(createJobDto: CreateJobDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<JobEntity>> {
+        async jobCreate(createJobDto: CreateJobDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.jobCreate(createJobDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.jobCreate']?.[localVarOperationServerIndex]?.url;
@@ -12515,12 +12725,12 @@ export const DefaultApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @param {object} body 
+         * @param {ListJobsQueryDto} listJobsQueryDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async jobFindAll(body: object, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ListJobsDto>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.jobFindAll(body, options);
+        async jobFindAll(listJobsQueryDto: ListJobsQueryDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ListJobsDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.jobFindAll(listJobsQueryDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.jobFindAll']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -12531,7 +12741,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async jobFindOne(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<JobEntity>> {
+        async jobFindOne(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<JobReadDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.jobFindOne(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.jobFindOne']?.[localVarOperationServerIndex]?.url;
@@ -12545,7 +12755,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async jobRemove(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<JobEntity>> {
+        async jobRemove(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.jobRemove(id, version, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.jobRemove']?.[localVarOperationServerIndex]?.url;
@@ -12553,13 +12763,13 @@ export const DefaultApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary Soft delete a job
+         * @summary Restore a job
          * @param {string} id 
          * @param {number} version 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async jobRestore(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<JobEntity>> {
+        async jobRestore(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.jobRestore(id, version, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.jobRestore']?.[localVarOperationServerIndex]?.url;
@@ -12574,7 +12784,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async jobUpdate(id: string, version: number, updateJobDto: UpdateJobDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<JobEntity>> {
+        async jobUpdate(id: string, version: number, updateJobDto: UpdateJobDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.jobUpdate(id, version, updateJobDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.jobUpdate']?.[localVarOperationServerIndex]?.url;
@@ -12610,7 +12820,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async minWageCreate(createMinWageDto: CreateMinWageDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MinWage>> {
+        async minWageCreate(createMinWageDto: CreateMinWageDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.minWageCreate(createMinWageDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.minWageCreate']?.[localVarOperationServerIndex]?.url;
@@ -12647,7 +12857,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async minWageRemove(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MinWage>> {
+        async minWageRemove(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.minWageRemove(id, version, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.minWageRemove']?.[localVarOperationServerIndex]?.url;
@@ -12662,7 +12872,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async minWageUpdate(id: string, version: number, updateMinWageDto: UpdateMinWageDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MinWage>> {
+        async minWageUpdate(id: string, version: number, updateMinWageDto: UpdateMinWageDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.minWageUpdate(id, version, updateMinWageDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.minWageUpdate']?.[localVarOperationServerIndex]?.url;
@@ -12700,7 +12910,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async payFundFindOne(id: string, relations: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<PayFund>>> {
+        async payFundFindOne(id: string, relations: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PayFund>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.payFundFindOne(id, relations, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.payFundFindOne']?.[localVarOperationServerIndex]?.url;
@@ -12708,7 +12918,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary Update a Pay Fund record
+         * @summary Soft delete a Pay Fund record
          * @param {string} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -12726,7 +12936,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async payFundTypesCreate(createPayFundTypeDto: CreatePayFundTypeDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PayFundType>> {
+        async payFundTypesCreate(createPayFundTypeDto: CreatePayFundTypeDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.payFundTypesCreate(createPayFundTypeDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.payFundTypesCreate']?.[localVarOperationServerIndex]?.url;
@@ -12763,7 +12973,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async payFundTypesRemove(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PayFundType>> {
+        async payFundTypesRemove(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.payFundTypesRemove(id, version, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.payFundTypesRemove']?.[localVarOperationServerIndex]?.url;
@@ -12778,7 +12988,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async payFundTypesUpdate(id: string, version: number, updatePayFundTypeDto: UpdatePayFundTypeDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PayFundType>> {
+        async payFundTypesUpdate(id: string, version: number, updatePayFundTypeDto: UpdatePayFundTypeDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.payFundTypesUpdate(id, version, updatePayFundTypeDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.payFundTypesUpdate']?.[localVarOperationServerIndex]?.url;
@@ -12852,11 +13062,13 @@ export const DefaultApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {string} id 
+         * @param {boolean} [relations] 
+         * @param {boolean} [fullFieldList] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async payPeriodFindOne(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PayPeriod>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.payPeriodFindOne(id, options);
+        async payPeriodFindOne(id: string, relations?: boolean, fullFieldList?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PayPeriod>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.payPeriodFindOne(id, relations, fullFieldList, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.payPeriodFindOne']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -12884,7 +13096,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async payPeriodRemove(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PayPeriod>> {
+        async payPeriodRemove(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.payPeriodRemove(id, version, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.payPeriodRemove']?.[localVarOperationServerIndex]?.url;
@@ -12899,7 +13111,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async payPeriodUpdate(id: string, version: number, updatePayPeriodDto: UpdatePayPeriodDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PayPeriod>> {
+        async payPeriodUpdate(id: string, version: number, updatePayPeriodDto: UpdatePayPeriodDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.payPeriodUpdate(id, version, updatePayPeriodDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.payPeriodUpdate']?.[localVarOperationServerIndex]?.url;
@@ -12933,12 +13145,13 @@ export const DefaultApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {string} id 
-         * @param {FindOnePaymentPositionDto} findOnePaymentPositionDto 
+         * @param {boolean} [relations] 
+         * @param {boolean} [withDeleted] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async paymentPositionFindOne(id: string, findOnePaymentPositionDto: FindOnePaymentPositionDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PaymentPosition>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.paymentPositionFindOne(id, findOnePaymentPositionDto, options);
+        async paymentPositionFindOne(id: string, relations?: boolean, withDeleted?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PaymentPosition>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.paymentPositionFindOne(id, relations, withDeleted, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.paymentPositionFindOne']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -12951,7 +13164,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async paymentPositionRemove(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PaymentPosition>> {
+        async paymentPositionRemove(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.paymentPositionRemove(id, version, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.paymentPositionRemove']?.[localVarOperationServerIndex]?.url;
@@ -12966,7 +13179,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async paymentPositionUpdate(id: string, version: number, updatePaymentPositionDto: UpdatePaymentPositionDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PaymentPosition>> {
+        async paymentPositionUpdate(id: string, version: number, updatePaymentPositionDto: UpdatePaymentPositionDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.paymentPositionUpdate(id, version, updatePaymentPositionDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.paymentPositionUpdate']?.[localVarOperationServerIndex]?.url;
@@ -12979,7 +13192,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async paymentTypeCreate(createPaymentTypeDto: CreatePaymentTypeDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PaymentType>> {
+        async paymentTypeCreate(createPaymentTypeDto: CreatePaymentTypeDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.paymentTypeCreate(createPaymentTypeDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.paymentTypeCreate']?.[localVarOperationServerIndex]?.url;
@@ -13017,7 +13230,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async paymentTypeRemove(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PaymentType>> {
+        async paymentTypeRemove(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.paymentTypeRemove(id, version, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.paymentTypeRemove']?.[localVarOperationServerIndex]?.url;
@@ -13032,7 +13245,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async paymentTypeUpdate(id: string, version: number, updatePaymentTypeDto: UpdatePaymentTypeDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PaymentType>> {
+        async paymentTypeUpdate(id: string, version: number, updatePaymentTypeDto: UpdatePaymentTypeDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.paymentTypeUpdate(id, version, updatePaymentTypeDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.paymentTypeUpdate']?.[localVarOperationServerIndex]?.url;
@@ -13066,11 +13279,13 @@ export const DefaultApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {string} id 
+         * @param {boolean} [relations] 
+         * @param {boolean} [withDeleted] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async paymentsFindOne(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Payment>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.paymentsFindOne(id, options);
+        async paymentsFindOne(id: string, relations?: boolean, withDeleted?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Payment>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.paymentsFindOne(id, relations, withDeleted, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.paymentsFindOne']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -13228,23 +13443,12 @@ export const DefaultApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @param {string} [firstName] 
-         * @param {string} [lastName] 
-         * @param {string} [middleName] 
-         * @param {string} [taxId] 
-         * @param {string} [phone] 
-         * @param {string} [email] 
-         * @param {Array<string>} [birthDate] Birthday range [from, to] YYYY-MM-DD
-         * @param {Array<PersonFindAllGenderEnum>} [gender] 
-         * @param {string} [field] 
-         * @param {PersonFindAllOrderEnum} [order] 
-         * @param {number} [page] Page number
-         * @param {number} [limit] Page size
+         * @param {ListPersonsQueryDto} listPersonsQueryDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async personFindAll(firstName?: string, lastName?: string, middleName?: string, taxId?: string, phone?: string, email?: string, birthDate?: Array<string>, gender?: Array<PersonFindAllGenderEnum>, field?: string, order?: PersonFindAllOrderEnum, page?: number, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ListPersonsDto>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.personFindAll(firstName, lastName, middleName, taxId, phone, email, birthDate, gender, field, order, page, limit, options);
+        async personFindAll(listPersonsQueryDto: ListPersonsQueryDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ListPersonsDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.personFindAll(listPersonsQueryDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.personFindAll']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -13344,11 +13548,12 @@ export const DefaultApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {string} id 
+         * @param {boolean} [relations] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async positionHistoryFindOne(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PositionHistory>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.positionHistoryFindOne(id, options);
+        async positionHistoryFindOne(id: string, relations?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PositionHistory>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.positionHistoryFindOne(id, relations, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.positionHistoryFindOne']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -13434,12 +13639,15 @@ export const DefaultApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {string} id 
-         * @param {FindOnePositionDto} findOnePositionDto 
+         * @param {Date} [onDate] 
+         * @param {Date} [onPayPeriodDate] 
+         * @param {boolean} [relations] 
+         * @param {boolean} [withDeleted] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async positionsFindOne(id: string, findOnePositionDto: FindOnePositionDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Position>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.positionsFindOne(id, findOnePositionDto, options);
+        async positionsFindOne(id: string, onDate?: Date, onPayPeriodDate?: Date, relations?: boolean, withDeleted?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Position>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.positionsFindOne(id, onDate, onPayPeriodDate, relations, withDeleted, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.positionsFindOne']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -13517,7 +13725,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async roleRemove(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Role>> {
+        async roleRemove(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.roleRemove(id, version, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.roleRemove']?.[localVarOperationServerIndex]?.url;
@@ -13531,7 +13739,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async roleRestore(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Role>> {
+        async roleRestore(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.roleRestore(id, version, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.roleRestore']?.[localVarOperationServerIndex]?.url;
@@ -13546,7 +13754,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async roleUpdate(id: string, version: number, updateRoleDto: UpdateRoleDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Role>> {
+        async roleUpdate(id: string, version: number, updateRoleDto: UpdateRoleDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.roleUpdate(id, version, updateRoleDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.roleUpdate']?.[localVarOperationServerIndex]?.url;
@@ -13580,12 +13788,12 @@ export const DefaultApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {string} id 
-         * @param {FindOneTaskDto} findOneTaskDto 
+         * @param {boolean} [relations] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async tasksFindOne(id: string, findOneTaskDto: FindOneTaskDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Task>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.tasksFindOne(id, findOneTaskDto, options);
+        async tasksFindOne(id: string, relations?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Task>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.tasksFindOne(id, relations, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.tasksFindOne']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -13649,7 +13857,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async userFindAll(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<User>>> {
+        async userFindAll(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<PublicUserDataDto>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.userFindAll(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.userFindAll']?.[localVarOperationServerIndex]?.url;
@@ -13660,7 +13868,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async userFindCurrent(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<User>> {
+        async userFindCurrent(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PublicUserDataDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.userFindCurrent(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.userFindCurrent']?.[localVarOperationServerIndex]?.url;
@@ -13672,7 +13880,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async userFindOne(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<User>> {
+        async userFindOne(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PublicUserDataDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.userFindOne(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.userFindOne']?.[localVarOperationServerIndex]?.url;
@@ -13698,7 +13906,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async userRoleCreate(createUserRoleDto: CreateUserRoleDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UserRole>> {
+        async userRoleCreate(createUserRoleDto: CreateUserRoleDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.userRoleCreate(createUserRoleDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.userRoleCreate']?.[localVarOperationServerIndex]?.url;
@@ -13707,11 +13915,14 @@ export const DefaultApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary List user roles
+         * @param {string} [userId] 
+         * @param {boolean} [relations] 
+         * @param {boolean} [withDeleted] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async userRoleFindAll(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<UserRole>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.userRoleFindAll(options);
+        async userRoleFindAll(userId?: string, relations?: boolean, withDeleted?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<UserRole>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.userRoleFindAll(userId, relations, withDeleted, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.userRoleFindAll']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -13731,13 +13942,12 @@ export const DefaultApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @param {string} userId 
          * @param {any} roleType 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async userRoleHasGlobalRole(userId: string, roleType: any, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<boolean>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.userRoleHasGlobalRole(userId, roleType, options);
+        async userRoleHasGlobalRole(roleType: any, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<boolean>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.userRoleHasGlobalRole(roleType, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.userRoleHasGlobalRole']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -13750,7 +13960,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async userRoleRemove(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UserRole>> {
+        async userRoleRemove(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.userRoleRemove(id, version, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.userRoleRemove']?.[localVarOperationServerIndex]?.url;
@@ -13764,7 +13974,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async userRoleRestore(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UserRole>> {
+        async userRoleRestore(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.userRoleRestore(id, version, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.userRoleRestore']?.[localVarOperationServerIndex]?.url;
@@ -13779,7 +13989,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async userRoleUpdate(id: string, version: number, updateUserRoleDto: UpdateUserRoleDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UserRole>> {
+        async userRoleUpdate(id: string, version: number, updateUserRoleDto: UpdateUserRoleDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.userRoleUpdate(id, version, updateUserRoleDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.userRoleUpdate']?.[localVarOperationServerIndex]?.url;
@@ -13793,7 +14003,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async userUpdate(id: string, updateUserDto: UpdateUserDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<User>> {
+        async userUpdate(id: string, updateUserDto: UpdateUserDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PublicUserDataDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.userUpdate(id, updateUserDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.userUpdate']?.[localVarOperationServerIndex]?.url;
@@ -13806,7 +14016,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async workTimeNormCreate(createWorkTimeNormDto: CreateWorkTimeNormDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkTimeNorm>> {
+        async workTimeNormCreate(createWorkTimeNormDto: CreateWorkTimeNormDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.workTimeNormCreate(createWorkTimeNormDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.workTimeNormCreate']?.[localVarOperationServerIndex]?.url;
@@ -13827,12 +14037,12 @@ export const DefaultApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {string} id 
-         * @param {FindWorkTimeNormDto} findWorkTimeNormDto 
+         * @param {boolean} [relations] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async workTimeNormFindOne(id: string, findWorkTimeNormDto: FindWorkTimeNormDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkTimeNorm>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.workTimeNormFindOne(id, findWorkTimeNormDto, options);
+        async workTimeNormFindOne(id: string, relations?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkTimeNorm>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.workTimeNormFindOne(id, relations, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.workTimeNormFindOne']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -13845,7 +14055,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async workTimeNormRemove(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkTimeNorm>> {
+        async workTimeNormRemove(id: string, version: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.workTimeNormRemove(id, version, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.workTimeNormRemove']?.[localVarOperationServerIndex]?.url;
@@ -13860,7 +14070,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async workTimeNormUpdate(id: string, version: number, updateWorkTimeNormDto: UpdateWorkTimeNormDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkTimeNorm>> {
+        async workTimeNormUpdate(id: string, version: number, updateWorkTimeNormDto: UpdateWorkTimeNormDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.workTimeNormUpdate(id, version, updateWorkTimeNormDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.workTimeNormUpdate']?.[localVarOperationServerIndex]?.url;
@@ -13987,24 +14197,24 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        companyCreate(createCompanyDto: CreateCompanyDto, options?: any): AxiosPromise<CompanyEntity> {
+        companyCreate(createCompanyDto: CreateCompanyDto, options?: any): AxiosPromise<IdDto> {
             return localVarFp.companyCreate(createCompanyDto, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {object} body 
+         * @param {ListCompaniesQueryDto} listCompaniesQueryDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        companyFindAll(body: object, options?: any): AxiosPromise<ListCompaniesDto> {
-            return localVarFp.companyFindAll(body, options).then((request) => request(axios, basePath));
+        companyFindAll(listCompaniesQueryDto: ListCompaniesQueryDto, options?: any): AxiosPromise<ListCompaniesDto> {
+            return localVarFp.companyFindAll(listCompaniesQueryDto, options).then((request) => request(axios, basePath));
         },
         /**
          * 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        companyFindLast(options?: any): AxiosPromise<CompanyEntity> {
+        companyFindLast(options?: any): AxiosPromise<CompanyReadDto> {
             return localVarFp.companyFindLast(options).then((request) => request(axios, basePath));
         },
         /**
@@ -14013,7 +14223,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        companyFindOne(id: string, options?: any): AxiosPromise<CompanyEntity> {
+        companyFindOne(id: string, options?: any): AxiosPromise<CompanyReadDto> {
             return localVarFp.companyFindOne(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14024,7 +14234,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        companyRemove(id: string, version: number, options?: any): AxiosPromise<CompanyEntity> {
+        companyRemove(id: string, version: number, options?: any): AxiosPromise<void> {
             return localVarFp.companyRemove(id, version, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14035,7 +14245,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        companyRestore(id: string, version: number, options?: any): AxiosPromise<CompanyEntity> {
+        companyRestore(id: string, version: number, options?: any): AxiosPromise<void> {
             return localVarFp.companyRestore(id, version, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14057,7 +14267,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        companyUpdate(id: string, version: number, updateCompanyDto: UpdateCompanyDto, options?: any): AxiosPromise<CompanyEntity> {
+        companyUpdate(id: string, version: number, updateCompanyDto: UpdateCompanyDto, options?: any): AxiosPromise<void> {
             return localVarFp.companyUpdate(id, version, updateCompanyDto, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14067,17 +14277,17 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        departmentCreate(createDepartmentDto: CreateDepartmentDto, options?: any): AxiosPromise<DepartmentEntity> {
+        departmentCreate(createDepartmentDto: CreateDepartmentDto, options?: any): AxiosPromise<IdDto> {
             return localVarFp.departmentCreate(createDepartmentDto, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {object} body 
+         * @param {ListDepartmentsQueryDto} listDepartmentsQueryDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        departmentFindAll(body: object, options?: any): AxiosPromise<ListDepartmentsDto> {
-            return localVarFp.departmentFindAll(body, options).then((request) => request(axios, basePath));
+        departmentFindAll(listDepartmentsQueryDto: ListDepartmentsQueryDto, options?: any): AxiosPromise<ListDepartmentsDto> {
+            return localVarFp.departmentFindAll(listDepartmentsQueryDto, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -14085,7 +14295,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        departmentFindOne(id: string, options?: any): AxiosPromise<DepartmentEntity> {
+        departmentFindOne(id: string, options?: any): AxiosPromise<DepartmentReadDto> {
             return localVarFp.departmentFindOne(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14096,18 +14306,18 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        departmentRemove(id: string, version: number, options?: any): AxiosPromise<DepartmentEntity> {
+        departmentRemove(id: string, version: number, options?: any): AxiosPromise<void> {
             return localVarFp.departmentRemove(id, version, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @summary Soft delete a department
+         * @summary Restore a department
          * @param {string} id 
          * @param {number} version 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        departmentRestore(id: string, version: number, options?: any): AxiosPromise<DepartmentEntity> {
+        departmentRestore(id: string, version: number, options?: any): AxiosPromise<void> {
             return localVarFp.departmentRestore(id, version, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14119,7 +14329,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        departmentUpdate(id: string, version: number, updateDepartmentDto: UpdateDepartmentDto, options?: any): AxiosPromise<DepartmentEntity> {
+        departmentUpdate(id: string, version: number, updateDepartmentDto: UpdateDepartmentDto, options?: any): AxiosPromise<void> {
             return localVarFp.departmentUpdate(id, version, updateDepartmentDto, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14129,17 +14339,17 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        jobCreate(createJobDto: CreateJobDto, options?: any): AxiosPromise<JobEntity> {
+        jobCreate(createJobDto: CreateJobDto, options?: any): AxiosPromise<IdDto> {
             return localVarFp.jobCreate(createJobDto, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {object} body 
+         * @param {ListJobsQueryDto} listJobsQueryDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        jobFindAll(body: object, options?: any): AxiosPromise<ListJobsDto> {
-            return localVarFp.jobFindAll(body, options).then((request) => request(axios, basePath));
+        jobFindAll(listJobsQueryDto: ListJobsQueryDto, options?: any): AxiosPromise<ListJobsDto> {
+            return localVarFp.jobFindAll(listJobsQueryDto, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -14147,7 +14357,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        jobFindOne(id: string, options?: any): AxiosPromise<JobEntity> {
+        jobFindOne(id: string, options?: any): AxiosPromise<JobReadDto> {
             return localVarFp.jobFindOne(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14158,18 +14368,18 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        jobRemove(id: string, version: number, options?: any): AxiosPromise<JobEntity> {
+        jobRemove(id: string, version: number, options?: any): AxiosPromise<void> {
             return localVarFp.jobRemove(id, version, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @summary Soft delete a job
+         * @summary Restore a job
          * @param {string} id 
          * @param {number} version 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        jobRestore(id: string, version: number, options?: any): AxiosPromise<JobEntity> {
+        jobRestore(id: string, version: number, options?: any): AxiosPromise<void> {
             return localVarFp.jobRestore(id, version, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14181,7 +14391,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        jobUpdate(id: string, version: number, updateJobDto: UpdateJobDto, options?: any): AxiosPromise<JobEntity> {
+        jobUpdate(id: string, version: number, updateJobDto: UpdateJobDto, options?: any): AxiosPromise<void> {
             return localVarFp.jobUpdate(id, version, updateJobDto, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14208,7 +14418,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        minWageCreate(createMinWageDto: CreateMinWageDto, options?: any): AxiosPromise<MinWage> {
+        minWageCreate(createMinWageDto: CreateMinWageDto, options?: any): AxiosPromise<IdDto> {
             return localVarFp.minWageCreate(createMinWageDto, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14236,7 +14446,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        minWageRemove(id: string, version: number, options?: any): AxiosPromise<MinWage> {
+        minWageRemove(id: string, version: number, options?: any): AxiosPromise<void> {
             return localVarFp.minWageRemove(id, version, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14248,7 +14458,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        minWageUpdate(id: string, version: number, updateMinWageDto: UpdateMinWageDto, options?: any): AxiosPromise<MinWage> {
+        minWageUpdate(id: string, version: number, updateMinWageDto: UpdateMinWageDto, options?: any): AxiosPromise<void> {
             return localVarFp.minWageUpdate(id, version, updateMinWageDto, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14277,12 +14487,12 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        payFundFindOne(id: string, relations: boolean, options?: any): AxiosPromise<Array<PayFund>> {
+        payFundFindOne(id: string, relations: boolean, options?: any): AxiosPromise<PayFund> {
             return localVarFp.payFundFindOne(id, relations, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @summary Update a Pay Fund record
+         * @summary Soft delete a Pay Fund record
          * @param {string} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -14297,7 +14507,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        payFundTypesCreate(createPayFundTypeDto: CreatePayFundTypeDto, options?: any): AxiosPromise<PayFundType> {
+        payFundTypesCreate(createPayFundTypeDto: CreatePayFundTypeDto, options?: any): AxiosPromise<IdDto> {
             return localVarFp.payFundTypesCreate(createPayFundTypeDto, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14325,7 +14535,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        payFundTypesRemove(id: string, version: number, options?: any): AxiosPromise<PayFundType> {
+        payFundTypesRemove(id: string, version: number, options?: any): AxiosPromise<void> {
             return localVarFp.payFundTypesRemove(id, version, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14337,7 +14547,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        payFundTypesUpdate(id: string, version: number, updatePayFundTypeDto: UpdatePayFundTypeDto, options?: any): AxiosPromise<PayFundType> {
+        payFundTypesUpdate(id: string, version: number, updatePayFundTypeDto: UpdatePayFundTypeDto, options?: any): AxiosPromise<void> {
             return localVarFp.payFundTypesUpdate(id, version, updatePayFundTypeDto, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14393,11 +14603,13 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
         /**
          * 
          * @param {string} id 
+         * @param {boolean} [relations] 
+         * @param {boolean} [fullFieldList] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        payPeriodFindOne(id: string, options?: any): AxiosPromise<PayPeriod> {
-            return localVarFp.payPeriodFindOne(id, options).then((request) => request(axios, basePath));
+        payPeriodFindOne(id: string, relations?: boolean, fullFieldList?: boolean, options?: any): AxiosPromise<PayPeriod> {
+            return localVarFp.payPeriodFindOne(id, relations, fullFieldList, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -14419,7 +14631,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        payPeriodRemove(id: string, version: number, options?: any): AxiosPromise<PayPeriod> {
+        payPeriodRemove(id: string, version: number, options?: any): AxiosPromise<void> {
             return localVarFp.payPeriodRemove(id, version, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14431,7 +14643,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        payPeriodUpdate(id: string, version: number, updatePayPeriodDto: UpdatePayPeriodDto, options?: any): AxiosPromise<PayPeriod> {
+        payPeriodUpdate(id: string, version: number, updatePayPeriodDto: UpdatePayPeriodDto, options?: any): AxiosPromise<void> {
             return localVarFp.payPeriodUpdate(id, version, updatePayPeriodDto, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14456,12 +14668,13 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
         /**
          * 
          * @param {string} id 
-         * @param {FindOnePaymentPositionDto} findOnePaymentPositionDto 
+         * @param {boolean} [relations] 
+         * @param {boolean} [withDeleted] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        paymentPositionFindOne(id: string, findOnePaymentPositionDto: FindOnePaymentPositionDto, options?: any): AxiosPromise<PaymentPosition> {
-            return localVarFp.paymentPositionFindOne(id, findOnePaymentPositionDto, options).then((request) => request(axios, basePath));
+        paymentPositionFindOne(id: string, relations?: boolean, withDeleted?: boolean, options?: any): AxiosPromise<PaymentPosition> {
+            return localVarFp.paymentPositionFindOne(id, relations, withDeleted, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -14471,7 +14684,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        paymentPositionRemove(id: string, version: number, options?: any): AxiosPromise<PaymentPosition> {
+        paymentPositionRemove(id: string, version: number, options?: any): AxiosPromise<void> {
             return localVarFp.paymentPositionRemove(id, version, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14483,7 +14696,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        paymentPositionUpdate(id: string, version: number, updatePaymentPositionDto: UpdatePaymentPositionDto, options?: any): AxiosPromise<PaymentPosition> {
+        paymentPositionUpdate(id: string, version: number, updatePaymentPositionDto: UpdatePaymentPositionDto, options?: any): AxiosPromise<void> {
             return localVarFp.paymentPositionUpdate(id, version, updatePaymentPositionDto, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14493,7 +14706,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        paymentTypeCreate(createPaymentTypeDto: CreatePaymentTypeDto, options?: any): AxiosPromise<PaymentType> {
+        paymentTypeCreate(createPaymentTypeDto: CreatePaymentTypeDto, options?: any): AxiosPromise<IdDto> {
             return localVarFp.paymentTypeCreate(createPaymentTypeDto, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14522,7 +14735,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        paymentTypeRemove(id: string, version: number, options?: any): AxiosPromise<PaymentType> {
+        paymentTypeRemove(id: string, version: number, options?: any): AxiosPromise<void> {
             return localVarFp.paymentTypeRemove(id, version, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14534,7 +14747,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        paymentTypeUpdate(id: string, version: number, updatePaymentTypeDto: UpdatePaymentTypeDto, options?: any): AxiosPromise<PaymentType> {
+        paymentTypeUpdate(id: string, version: number, updatePaymentTypeDto: UpdatePaymentTypeDto, options?: any): AxiosPromise<void> {
             return localVarFp.paymentTypeUpdate(id, version, updatePaymentTypeDto, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14559,11 +14772,13 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
         /**
          * 
          * @param {string} id 
+         * @param {boolean} [relations] 
+         * @param {boolean} [withDeleted] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        paymentsFindOne(id: string, options?: any): AxiosPromise<Payment> {
-            return localVarFp.paymentsFindOne(id, options).then((request) => request(axios, basePath));
+        paymentsFindOne(id: string, relations?: boolean, withDeleted?: boolean, options?: any): AxiosPromise<Payment> {
+            return localVarFp.paymentsFindOne(id, relations, withDeleted, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -14685,23 +14900,12 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
         },
         /**
          * 
-         * @param {string} [firstName] 
-         * @param {string} [lastName] 
-         * @param {string} [middleName] 
-         * @param {string} [taxId] 
-         * @param {string} [phone] 
-         * @param {string} [email] 
-         * @param {Array<string>} [birthDate] Birthday range [from, to] YYYY-MM-DD
-         * @param {Array<PersonFindAllGenderEnum>} [gender] 
-         * @param {string} [field] 
-         * @param {PersonFindAllOrderEnum} [order] 
-         * @param {number} [page] Page number
-         * @param {number} [limit] Page size
+         * @param {ListPersonsQueryDto} listPersonsQueryDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        personFindAll(firstName?: string, lastName?: string, middleName?: string, taxId?: string, phone?: string, email?: string, birthDate?: Array<string>, gender?: Array<PersonFindAllGenderEnum>, field?: string, order?: PersonFindAllOrderEnum, page?: number, limit?: number, options?: any): AxiosPromise<ListPersonsDto> {
-            return localVarFp.personFindAll(firstName, lastName, middleName, taxId, phone, email, birthDate, gender, field, order, page, limit, options).then((request) => request(axios, basePath));
+        personFindAll(listPersonsQueryDto: ListPersonsQueryDto, options?: any): AxiosPromise<ListPersonsDto> {
+            return localVarFp.personFindAll(listPersonsQueryDto, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -14777,11 +14981,12 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
         /**
          * 
          * @param {string} id 
+         * @param {boolean} [relations] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        positionHistoryFindOne(id: string, options?: any): AxiosPromise<PositionHistory> {
-            return localVarFp.positionHistoryFindOne(id, options).then((request) => request(axios, basePath));
+        positionHistoryFindOne(id: string, relations?: boolean, options?: any): AxiosPromise<PositionHistory> {
+            return localVarFp.positionHistoryFindOne(id, relations, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -14846,12 +15051,15 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
         /**
          * 
          * @param {string} id 
-         * @param {FindOnePositionDto} findOnePositionDto 
+         * @param {Date} [onDate] 
+         * @param {Date} [onPayPeriodDate] 
+         * @param {boolean} [relations] 
+         * @param {boolean} [withDeleted] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        positionsFindOne(id: string, findOnePositionDto: FindOnePositionDto, options?: any): AxiosPromise<Position> {
-            return localVarFp.positionsFindOne(id, findOnePositionDto, options).then((request) => request(axios, basePath));
+        positionsFindOne(id: string, onDate?: Date, onPayPeriodDate?: Date, relations?: boolean, withDeleted?: boolean, options?: any): AxiosPromise<Position> {
+            return localVarFp.positionsFindOne(id, onDate, onPayPeriodDate, relations, withDeleted, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -14911,7 +15119,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        roleRemove(id: string, version: number, options?: any): AxiosPromise<Role> {
+        roleRemove(id: string, version: number, options?: any): AxiosPromise<void> {
             return localVarFp.roleRemove(id, version, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14922,7 +15130,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        roleRestore(id: string, version: number, options?: any): AxiosPromise<Role> {
+        roleRestore(id: string, version: number, options?: any): AxiosPromise<void> {
             return localVarFp.roleRestore(id, version, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14934,7 +15142,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        roleUpdate(id: string, version: number, updateRoleDto: UpdateRoleDto, options?: any): AxiosPromise<Role> {
+        roleUpdate(id: string, version: number, updateRoleDto: UpdateRoleDto, options?: any): AxiosPromise<void> {
             return localVarFp.roleUpdate(id, version, updateRoleDto, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14959,12 +15167,12 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
         /**
          * 
          * @param {string} id 
-         * @param {FindOneTaskDto} findOneTaskDto 
+         * @param {boolean} [relations] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        tasksFindOne(id: string, findOneTaskDto: FindOneTaskDto, options?: any): AxiosPromise<Task> {
-            return localVarFp.tasksFindOne(id, findOneTaskDto, options).then((request) => request(axios, basePath));
+        tasksFindOne(id: string, relations?: boolean, options?: any): AxiosPromise<Task> {
+            return localVarFp.tasksFindOne(id, relations, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -15013,7 +15221,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        userFindAll(options?: any): AxiosPromise<Array<User>> {
+        userFindAll(options?: any): AxiosPromise<Array<PublicUserDataDto>> {
             return localVarFp.userFindAll(options).then((request) => request(axios, basePath));
         },
         /**
@@ -15021,7 +15229,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        userFindCurrent(options?: any): AxiosPromise<User> {
+        userFindCurrent(options?: any): AxiosPromise<PublicUserDataDto> {
             return localVarFp.userFindCurrent(options).then((request) => request(axios, basePath));
         },
         /**
@@ -15030,7 +15238,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        userFindOne(id: string, options?: any): AxiosPromise<User> {
+        userFindOne(id: string, options?: any): AxiosPromise<PublicUserDataDto> {
             return localVarFp.userFindOne(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -15050,17 +15258,20 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        userRoleCreate(createUserRoleDto: CreateUserRoleDto, options?: any): AxiosPromise<UserRole> {
+        userRoleCreate(createUserRoleDto: CreateUserRoleDto, options?: any): AxiosPromise<IdDto> {
             return localVarFp.userRoleCreate(createUserRoleDto, options).then((request) => request(axios, basePath));
         },
         /**
          * 
          * @summary List user roles
+         * @param {string} [userId] 
+         * @param {boolean} [relations] 
+         * @param {boolean} [withDeleted] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        userRoleFindAll(options?: any): AxiosPromise<Array<UserRole>> {
-            return localVarFp.userRoleFindAll(options).then((request) => request(axios, basePath));
+        userRoleFindAll(userId?: string, relations?: boolean, withDeleted?: boolean, options?: any): AxiosPromise<Array<UserRole>> {
+            return localVarFp.userRoleFindAll(userId, relations, withDeleted, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -15074,13 +15285,12 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
         },
         /**
          * 
-         * @param {string} userId 
          * @param {any} roleType 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        userRoleHasGlobalRole(userId: string, roleType: any, options?: any): AxiosPromise<boolean> {
-            return localVarFp.userRoleHasGlobalRole(userId, roleType, options).then((request) => request(axios, basePath));
+        userRoleHasGlobalRole(roleType: any, options?: any): AxiosPromise<boolean> {
+            return localVarFp.userRoleHasGlobalRole(roleType, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -15090,7 +15300,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        userRoleRemove(id: string, version: number, options?: any): AxiosPromise<UserRole> {
+        userRoleRemove(id: string, version: number, options?: any): AxiosPromise<void> {
             return localVarFp.userRoleRemove(id, version, options).then((request) => request(axios, basePath));
         },
         /**
@@ -15101,7 +15311,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        userRoleRestore(id: string, version: number, options?: any): AxiosPromise<UserRole> {
+        userRoleRestore(id: string, version: number, options?: any): AxiosPromise<void> {
             return localVarFp.userRoleRestore(id, version, options).then((request) => request(axios, basePath));
         },
         /**
@@ -15113,7 +15323,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        userRoleUpdate(id: string, version: number, updateUserRoleDto: UpdateUserRoleDto, options?: any): AxiosPromise<UserRole> {
+        userRoleUpdate(id: string, version: number, updateUserRoleDto: UpdateUserRoleDto, options?: any): AxiosPromise<void> {
             return localVarFp.userRoleUpdate(id, version, updateUserRoleDto, options).then((request) => request(axios, basePath));
         },
         /**
@@ -15124,7 +15334,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        userUpdate(id: string, updateUserDto: UpdateUserDto, options?: any): AxiosPromise<User> {
+        userUpdate(id: string, updateUserDto: UpdateUserDto, options?: any): AxiosPromise<PublicUserDataDto> {
             return localVarFp.userUpdate(id, updateUserDto, options).then((request) => request(axios, basePath));
         },
         /**
@@ -15134,7 +15344,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        workTimeNormCreate(createWorkTimeNormDto: CreateWorkTimeNormDto, options?: any): AxiosPromise<WorkTimeNorm> {
+        workTimeNormCreate(createWorkTimeNormDto: CreateWorkTimeNormDto, options?: any): AxiosPromise<IdDto> {
             return localVarFp.workTimeNormCreate(createWorkTimeNormDto, options).then((request) => request(axios, basePath));
         },
         /**
@@ -15149,12 +15359,12 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
         /**
          * 
          * @param {string} id 
-         * @param {FindWorkTimeNormDto} findWorkTimeNormDto 
+         * @param {boolean} [relations] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        workTimeNormFindOne(id: string, findWorkTimeNormDto: FindWorkTimeNormDto, options?: any): AxiosPromise<WorkTimeNorm> {
-            return localVarFp.workTimeNormFindOne(id, findWorkTimeNormDto, options).then((request) => request(axios, basePath));
+        workTimeNormFindOne(id: string, relations?: boolean, options?: any): AxiosPromise<WorkTimeNorm> {
+            return localVarFp.workTimeNormFindOne(id, relations, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -15164,7 +15374,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        workTimeNormRemove(id: string, version: number, options?: any): AxiosPromise<WorkTimeNorm> {
+        workTimeNormRemove(id: string, version: number, options?: any): AxiosPromise<void> {
             return localVarFp.workTimeNormRemove(id, version, options).then((request) => request(axios, basePath));
         },
         /**
@@ -15176,7 +15386,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        workTimeNormUpdate(id: string, version: number, updateWorkTimeNormDto: UpdateWorkTimeNormDto, options?: any): AxiosPromise<WorkTimeNorm> {
+        workTimeNormUpdate(id: string, version: number, updateWorkTimeNormDto: UpdateWorkTimeNormDto, options?: any): AxiosPromise<void> {
             return localVarFp.workTimeNormUpdate(id, version, updateWorkTimeNormDto, options).then((request) => request(axios, basePath));
         },
     };
@@ -15331,13 +15541,13 @@ export class DefaultApi extends BaseAPI {
 
     /**
      * 
-     * @param {object} body 
+     * @param {ListCompaniesQueryDto} listCompaniesQueryDto 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DefaultApi
      */
-    public companyFindAll(body: object, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).companyFindAll(body, options).then((request) => request(this.axios, this.basePath));
+    public companyFindAll(listCompaniesQueryDto: ListCompaniesQueryDto, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).companyFindAll(listCompaniesQueryDto, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -15427,13 +15637,13 @@ export class DefaultApi extends BaseAPI {
 
     /**
      * 
-     * @param {object} body 
+     * @param {ListDepartmentsQueryDto} listDepartmentsQueryDto 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DefaultApi
      */
-    public departmentFindAll(body: object, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).departmentFindAll(body, options).then((request) => request(this.axios, this.basePath));
+    public departmentFindAll(listDepartmentsQueryDto: ListDepartmentsQueryDto, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).departmentFindAll(listDepartmentsQueryDto, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -15462,7 +15672,7 @@ export class DefaultApi extends BaseAPI {
 
     /**
      * 
-     * @summary Soft delete a department
+     * @summary Restore a department
      * @param {string} id 
      * @param {number} version 
      * @param {*} [options] Override http request option.
@@ -15501,13 +15711,13 @@ export class DefaultApi extends BaseAPI {
 
     /**
      * 
-     * @param {object} body 
+     * @param {ListJobsQueryDto} listJobsQueryDto 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DefaultApi
      */
-    public jobFindAll(body: object, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).jobFindAll(body, options).then((request) => request(this.axios, this.basePath));
+    public jobFindAll(listJobsQueryDto: ListJobsQueryDto, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).jobFindAll(listJobsQueryDto, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -15536,7 +15746,7 @@ export class DefaultApi extends BaseAPI {
 
     /**
      * 
-     * @summary Soft delete a job
+     * @summary Restore a job
      * @param {string} id 
      * @param {number} version 
      * @param {*} [options] Override http request option.
@@ -15679,7 +15889,7 @@ export class DefaultApi extends BaseAPI {
 
     /**
      * 
-     * @summary Update a Pay Fund record
+     * @summary Soft delete a Pay Fund record
      * @param {string} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -15812,12 +16022,14 @@ export class DefaultApi extends BaseAPI {
     /**
      * 
      * @param {string} id 
+     * @param {boolean} [relations] 
+     * @param {boolean} [fullFieldList] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DefaultApi
      */
-    public payPeriodFindOne(id: string, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).payPeriodFindOne(id, options).then((request) => request(this.axios, this.basePath));
+    public payPeriodFindOne(id: string, relations?: boolean, fullFieldList?: boolean, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).payPeriodFindOne(id, relations, fullFieldList, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -15887,13 +16099,14 @@ export class DefaultApi extends BaseAPI {
     /**
      * 
      * @param {string} id 
-     * @param {FindOnePaymentPositionDto} findOnePaymentPositionDto 
+     * @param {boolean} [relations] 
+     * @param {boolean} [withDeleted] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DefaultApi
      */
-    public paymentPositionFindOne(id: string, findOnePaymentPositionDto: FindOnePaymentPositionDto, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).paymentPositionFindOne(id, findOnePaymentPositionDto, options).then((request) => request(this.axios, this.basePath));
+    public paymentPositionFindOne(id: string, relations?: boolean, withDeleted?: boolean, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).paymentPositionFindOne(id, relations, withDeleted, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -16010,12 +16223,14 @@ export class DefaultApi extends BaseAPI {
     /**
      * 
      * @param {string} id 
+     * @param {boolean} [relations] 
+     * @param {boolean} [withDeleted] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DefaultApi
      */
-    public paymentsFindOne(id: string, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).paymentsFindOne(id, options).then((request) => request(this.axios, this.basePath));
+    public paymentsFindOne(id: string, relations?: boolean, withDeleted?: boolean, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).paymentsFindOne(id, relations, withDeleted, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -16160,24 +16375,13 @@ export class DefaultApi extends BaseAPI {
 
     /**
      * 
-     * @param {string} [firstName] 
-     * @param {string} [lastName] 
-     * @param {string} [middleName] 
-     * @param {string} [taxId] 
-     * @param {string} [phone] 
-     * @param {string} [email] 
-     * @param {Array<string>} [birthDate] Birthday range [from, to] YYYY-MM-DD
-     * @param {Array<PersonFindAllGenderEnum>} [gender] 
-     * @param {string} [field] 
-     * @param {PersonFindAllOrderEnum} [order] 
-     * @param {number} [page] Page number
-     * @param {number} [limit] Page size
+     * @param {ListPersonsQueryDto} listPersonsQueryDto 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DefaultApi
      */
-    public personFindAll(firstName?: string, lastName?: string, middleName?: string, taxId?: string, phone?: string, email?: string, birthDate?: Array<string>, gender?: Array<PersonFindAllGenderEnum>, field?: string, order?: PersonFindAllOrderEnum, page?: number, limit?: number, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).personFindAll(firstName, lastName, middleName, taxId, phone, email, birthDate, gender, field, order, page, limit, options).then((request) => request(this.axios, this.basePath));
+    public personFindAll(listPersonsQueryDto: ListPersonsQueryDto, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).personFindAll(listPersonsQueryDto, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -16268,12 +16472,13 @@ export class DefaultApi extends BaseAPI {
     /**
      * 
      * @param {string} id 
+     * @param {boolean} [relations] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DefaultApi
      */
-    public positionHistoryFindOne(id: string, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).positionHistoryFindOne(id, options).then((request) => request(this.axios, this.basePath));
+    public positionHistoryFindOne(id: string, relations?: boolean, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).positionHistoryFindOne(id, relations, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -16351,13 +16556,16 @@ export class DefaultApi extends BaseAPI {
     /**
      * 
      * @param {string} id 
-     * @param {FindOnePositionDto} findOnePositionDto 
+     * @param {Date} [onDate] 
+     * @param {Date} [onPayPeriodDate] 
+     * @param {boolean} [relations] 
+     * @param {boolean} [withDeleted] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DefaultApi
      */
-    public positionsFindOne(id: string, findOnePositionDto: FindOnePositionDto, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).positionsFindOne(id, findOnePositionDto, options).then((request) => request(this.axios, this.basePath));
+    public positionsFindOne(id: string, onDate?: Date, onPayPeriodDate?: Date, relations?: boolean, withDeleted?: boolean, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).positionsFindOne(id, onDate, onPayPeriodDate, relations, withDeleted, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -16486,13 +16694,13 @@ export class DefaultApi extends BaseAPI {
     /**
      * 
      * @param {string} id 
-     * @param {FindOneTaskDto} findOneTaskDto 
+     * @param {boolean} [relations] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DefaultApi
      */
-    public tasksFindOne(id: string, findOneTaskDto: FindOneTaskDto, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).tasksFindOne(id, findOneTaskDto, options).then((request) => request(this.axios, this.basePath));
+    public tasksFindOne(id: string, relations?: boolean, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).tasksFindOne(id, relations, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -16603,12 +16811,15 @@ export class DefaultApi extends BaseAPI {
     /**
      * 
      * @summary List user roles
+     * @param {string} [userId] 
+     * @param {boolean} [relations] 
+     * @param {boolean} [withDeleted] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DefaultApi
      */
-    public userRoleFindAll(options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).userRoleFindAll(options).then((request) => request(this.axios, this.basePath));
+    public userRoleFindAll(userId?: string, relations?: boolean, withDeleted?: boolean, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).userRoleFindAll(userId, relations, withDeleted, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -16625,14 +16836,13 @@ export class DefaultApi extends BaseAPI {
 
     /**
      * 
-     * @param {string} userId 
      * @param {any} roleType 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DefaultApi
      */
-    public userRoleHasGlobalRole(userId: string, roleType: any, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).userRoleHasGlobalRole(userId, roleType, options).then((request) => request(this.axios, this.basePath));
+    public userRoleHasGlobalRole(roleType: any, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).userRoleHasGlobalRole(roleType, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -16714,13 +16924,13 @@ export class DefaultApi extends BaseAPI {
     /**
      * 
      * @param {string} id 
-     * @param {FindWorkTimeNormDto} findWorkTimeNormDto 
+     * @param {boolean} [relations] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DefaultApi
      */
-    public workTimeNormFindOne(id: string, findWorkTimeNormDto: FindWorkTimeNormDto, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).workTimeNormFindOne(id, findWorkTimeNormDto, options).then((request) => request(this.axios, this.basePath));
+    public workTimeNormFindOne(id: string, relations?: boolean, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).workTimeNormFindOne(id, relations, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -16751,21 +16961,5 @@ export class DefaultApi extends BaseAPI {
     }
 }
 
-/**
- * @export
- */
-export const PersonFindAllGenderEnum = {
-    Male: 'male',
-    Female: 'female'
-} as const;
-export type PersonFindAllGenderEnum = typeof PersonFindAllGenderEnum[keyof typeof PersonFindAllGenderEnum];
-/**
- * @export
- */
-export const PersonFindAllOrderEnum = {
-    Asc: 'ASC',
-    Desc: 'DESC'
-} as const;
-export type PersonFindAllOrderEnum = typeof PersonFindAllOrderEnum[keyof typeof PersonFindAllOrderEnum];
 
 

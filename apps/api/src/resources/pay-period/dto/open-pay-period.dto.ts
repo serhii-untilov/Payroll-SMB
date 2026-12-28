@@ -1,4 +1,8 @@
-import { PickType } from '@nestjs/swagger';
-import { PayPeriod } from '../entities/pay-period.entity';
+import { ApiProperty } from '@nestjs/swagger';
+import { IsInt } from 'class-validator';
 
-export class OpenPayPeriodDto extends PickType(PayPeriod, ['version']) {}
+export class OpenPayPeriodDto {
+    @ApiProperty({ type: Number })
+    @IsInt()
+    version: number;
+}

@@ -1,6 +1,6 @@
 import { AccessTokenGuard } from '@/guards';
 import { getUserId } from '@/utils';
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query, Req, UseGuards } from '@nestjs/common';
 import {
     ApiBearerAuth,
     ApiCreatedResponse,
@@ -53,7 +53,7 @@ export class PaymentPositionController {
     @ApiOkResponse({ description: 'The found record', type: PaymentPosition })
     @ApiNotFoundResponse({ description: 'Record not found' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
-    async findOne(@Req() req: Request, @Param('id') id: string, @Body() params: FindOnePaymentPositionDto) {
+    async findOne(@Req() req: Request, @Param('id') id: string, @Query() params?: FindOnePaymentPositionDto) {
         const userId = getUserId(req);
         return await this.service.findOne(userId, id, params);
     }
@@ -61,7 +61,7 @@ export class PaymentPositionController {
     @Patch(':id/:version')
     @UseGuards(AccessTokenGuard)
     @ApiOperation({ summary: 'Update a Payment Position record' })
-    @ApiOkResponse({ description: 'The updated record', type: PaymentPosition })
+    @ApiOkResponse({ description: 'The record has been successfully updated' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
     async update(
@@ -69,19 +69,23 @@ export class PaymentPositionController {
         @Param('id') id: string,
         @Param('version', ParseIntPipe) version: number,
         @Body() payload: UpdatePaymentPositionDto,
-    ) {
+    ): Promise<void> {
         const userId = getUserId(req);
-        return await this.service.update(userId, id, version, payload);
+        await this.service.update(userId, id, version, payload);
     }
 
     @Delete(':id/:version')
     @UseGuards(AccessTokenGuard)
     @ApiOperation({ summary: 'Soft delete a Payment Position record' })
-    @ApiOkResponse({ description: 'The record has been successfully deleted', type: PaymentPosition })
+    @ApiOkResponse({ description: 'The record has been successfully deleted' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
-    async remove(@Req() req: Request, @Param('id') id: string, @Param('version', ParseIntPipe) version: number) {
+    async remove(
+        @Req() req: Request,
+        @Param('id') id: string,
+        @Param('version', ParseIntPipe) version: number,
+    ): Promise<void> {
         const userId = getUserId(req);
-        return await this.service.remove(userId, id, version);
+        await this.service.remove(userId, id, version);
     }
 }

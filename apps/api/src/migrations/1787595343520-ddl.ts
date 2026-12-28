@@ -1,7 +1,7 @@
-import { MigrationInterface, QueryRunner } from "typeorm";
+import { MigrationInterface, QueryRunner } from 'typeorm';
 
 export class Ddl1787595343520 implements MigrationInterface {
-    name = 'Ddl1787595343520'
+    name = 'Ddl1787595343520';
 
     public async up(queryRunner: QueryRunner): Promise<void> {
         await queryRunner.query(`
@@ -730,5 +730,4 @@ export class Ddl1787595343520 implements MigrationInterface {
             DROP TABLE "work_time_norm_days"
         `);
     }
-
 }

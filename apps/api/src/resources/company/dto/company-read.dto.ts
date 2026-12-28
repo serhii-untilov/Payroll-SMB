@@ -1,31 +1,31 @@
 import { PaymentSchedule } from '@/types';
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsString } from 'class-validator';
 
 export class CompanyReadDto {
-    @ApiProperty()
+    @ApiProperty({ type: String })
     id: string;
 
-    @ApiProperty()
+    @ApiProperty({ type: String })
     @IsString()
     name: string;
 
-    @ApiProperty({ nullable: true })
+    @ApiPropertyOptional({ type: String, nullable: true })
     taxId: string | null;
 
-    @ApiProperty()
+    @ApiPropertyOptional({ type: String, nullable: true })
     lawId: string | null;
 
-    @ApiProperty()
-    lawName: string | undefined;
+    @ApiPropertyOptional({ type: String })
+    lawName?: string;
 
-    @ApiProperty()
+    @ApiPropertyOptional({ type: String, nullable: true })
     accountingId: string | null;
 
-    @ApiProperty()
-    accountingName: string | undefined;
+    @ApiPropertyOptional({ type: String })
+    accountingName?: string;
 
-    @ApiProperty({ enum: PaymentSchedule, nullable: true })
+    @ApiPropertyOptional({ enum: PaymentSchedule, enumName: 'PaymentSchedule', nullable: true })
     paymentSchedule: PaymentSchedule | null;
 
     @ApiProperty({ type: String, format: 'date' })
@@ -40,6 +40,6 @@ export class CompanyReadDto {
     @ApiProperty({ type: String, format: 'date' })
     checkDate: Date;
 
-    @ApiProperty()
+    @ApiProperty({ type: Number })
     version: number;
 }

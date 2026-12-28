@@ -13,14 +13,14 @@ type Props = {
 
 export function SelectDepartment({ companyId, control, label, id, name }: Props) {
     const { t } = useTranslation();
-    const { data, isError, error } = useGetDepartmentList({ companyId, relations: false });
+    const { data, isError, error } = useGetDepartmentList({ companyId });
 
     return (
         <>
             {isError && <ErrorDisplay error={error} />}
             {data && (
                 <FormAutocomplete
-                    valueType={'number'}
+                    valueType={'string'}
                     control={control}
                     label={label ?? t('Department')}
                     name={name ?? 'departmentId'}

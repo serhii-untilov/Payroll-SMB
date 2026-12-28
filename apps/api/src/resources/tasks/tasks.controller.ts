@@ -12,6 +12,7 @@ import {
     ParseIntPipe,
     Patch,
     Post,
+    Query,
     Req,
     UseGuards,
 } from '@nestjs/common';
@@ -73,7 +74,7 @@ export class TasksController {
     @ApiOkResponse({ description: 'The found record', type: Task })
     @ApiNotFoundResponse({ description: 'Record not found' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
-    async findOne(@Req() req: Request, @Param('id', ParseIntPipe) id: string, @Body() params?: FindOneTaskDto) {
+    async findOne(@Req() req: Request, @Param('id') id: string, @Query() params?: FindOneTaskDto) {
         const userId = getUserId(req);
         const found = await this.tasksService.findOne(id, params);
         await this.tasksService.requireAccessOrFail(userId, Action.Read, { companyId: found.companyId });
@@ -88,7 +89,7 @@ export class TasksController {
     @ApiNotFoundResponse({ description: 'Not found' })
     async update(
         @Req() req: Request,
-        @Param('id', ParseIntPipe) id: string,
+        @Param('id') id: string,
         @Param('version', ParseIntPipe) version: number,
         @Body() payload: UpdateTaskDto,
     ): Promise<Task> {
@@ -104,7 +105,7 @@ export class TasksController {
     @ApiNotFoundResponse({ description: 'Not found' })
     async remove(
         @Req() req: Request,
-        @Param('id', ParseIntPipe) id: string,
+        @Param('id') id: string,
         @Param('version', ParseIntPipe) version: number,
     ): Promise<Task> {
         const userId = getUserId(req);

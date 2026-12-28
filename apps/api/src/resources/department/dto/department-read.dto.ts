@@ -1,19 +1,19 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsString } from 'class-validator';
 
 export class DepartmentReadDto {
-    @ApiProperty()
+    @ApiProperty({ type: String })
     id: string;
 
-    @ApiProperty()
+    @ApiProperty({ type: String })
     @IsString()
     name: string;
 
-    @ApiProperty()
+    @ApiProperty({ type: String })
     companyId: string;
 
-    @ApiProperty()
-    companyName: string | null | undefined;
+    @ApiPropertyOptional({ type: String, nullable: true })
+    companyName?: string | null;
 
     @ApiProperty({ type: String, format: 'date' })
     dateFrom: Date;
@@ -21,12 +21,12 @@ export class DepartmentReadDto {
     @ApiProperty({ type: String, format: 'date' })
     dateTo: Date;
 
-    @ApiProperty()
-    parentDepartmentId: string | null | undefined;
+    @ApiPropertyOptional({ type: String, nullable: true })
+    parentDepartmentId?: string | null;
 
-    @ApiProperty()
-    parentDepartmentName: string | null | undefined;
+    @ApiPropertyOptional({ type: String, nullable: true })
+    parentDepartmentName?: string | null;
 
-    @ApiProperty()
+    @ApiProperty({ type: Number })
     version: number;
 }

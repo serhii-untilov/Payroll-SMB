@@ -1,17 +1,4 @@
-import { OmitType, PartialType } from '@nestjs/swagger';
-import { Task } from './../entities/task.entity';
+import { PartialType } from '@nestjs/swagger';
+import { CreateTaskDto } from './create-task.dto';
 
-export class UpdateTaskDto extends PartialType(
-    OmitType(Task, [
-        'id',
-        'company',
-        'transform',
-        'version',
-        'createdDate',
-        'createdUserId',
-        'updatedDate',
-        'updatedUserId',
-        'deletedDate',
-        'deletedUserId',
-    ]),
-) {}
+export class UpdateTaskDto extends PartialType(CreateTaskDto) {}

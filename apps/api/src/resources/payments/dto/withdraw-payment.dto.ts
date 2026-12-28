@@ -1,4 +1,8 @@
-import { IntersectionType, PickType } from '@nestjs/swagger';
-import { Payment } from './../entities/payment.entity';
+import { ApiProperty } from '@nestjs/swagger';
+import { IsInt } from 'class-validator';
 
-export class WithdrawPaymentDto extends IntersectionType(PickType(Payment, ['version'])) {}
+export class WithdrawPaymentDto {
+    @ApiProperty({ type: Number })
+    @IsInt()
+    version: number;
+}

@@ -1,4 +1,4 @@
-import { CompanyEntity as Company, PayPeriod } from '@repo/openapi';
+import { CompanyReadDto as Company, PayPeriod } from '@repo/openapi';
 import PositionForm from './PositionForm';
 
 const CreatePosition = ({

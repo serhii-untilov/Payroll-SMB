@@ -3,7 +3,6 @@ import {
     CreatePositionDto,
     FindAllPositionBalanceDto,
     FindAllPositionDto,
-    FindOnePositionDto,
     FindPositionByPersonDto,
     Position,
     PositionBalanceExtendedDto,
@@ -14,10 +13,26 @@ import { MAX_SEQUENCE_NUMBER } from '@repo/shared';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import useInvalidateQueries from '../useInvalidateQueries';
 
-const useGetPosition = (positionId: string, params?: FindOnePositionDto) => {
+type FindOnePositionParams = {
+    onDate?: Date;
+    onPayPeriodDate?: Date;
+    relations?: boolean;
+    withDeleted?: boolean;
+};
+
+const useGetPosition = (positionId: string, params?: FindOnePositionParams) => {
     return useQuery<Position, Error>({
         queryKey: [Resource.Position, { positionId, ...params }],
-        queryFn: async () => (await api.positionsFindOne(positionId, params ?? {})).data,
+        queryFn: async () =>
+            (
+                await api.positionsFindOne(
+                    positionId,
+                    params?.onDate,
+                    params?.onPayPeriodDate,
+                    params?.relations,
+                    params?.withDeleted,
+                )
+            ).data,
         enabled: !!positionId,
     });
 };

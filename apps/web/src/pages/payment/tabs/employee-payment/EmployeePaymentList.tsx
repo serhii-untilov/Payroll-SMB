@@ -9,8 +9,10 @@ import useEmployeePaymentList from './EmployeePaymentList.hooks';
 const EmployeePaymentsList = ({ paymentList }: { paymentList: PaymentPosition[] }) => {
     const [rowSelectionModel, setRowSelectionModel] = useState<GridRowSelectionModel>([]);
     const gridRef = useGridApiRef();
-    const { columns, getRowStatus, onAddPayment, onEditPayment, onDeletePayment } =
-        useEmployeePaymentList(rowSelectionModel, paymentList);
+    const { columns, getRowStatus, onAddPayment, onEditPayment, onDeletePayment } = useEmployeePaymentList(
+        rowSelectionModel,
+        paymentList,
+    );
     const { onPrint, onExport } = useGrid(gridRef);
 
     return (

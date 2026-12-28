@@ -126,7 +126,7 @@ function useColumns() {
                 width: 400,
                 sortable: true,
                 valueGetter: (params) => {
-                    return params.row.role.name;
+                    return params.row.role?.name ?? '';
                 },
             },
             {

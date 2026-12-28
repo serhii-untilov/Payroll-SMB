@@ -12,6 +12,7 @@ import {
     ParseIntPipe,
     Patch,
     Post,
+    Query,
     Req,
     UseGuards,
 } from '@nestjs/common';
@@ -29,6 +30,7 @@ import { deepTransformToShortDate } from '@repo/shared';
 import { Request } from 'express';
 import { CreatePaymentDto } from './dto/create-payment.dto';
 import { FindAllPaymentDto } from './dto/find-all-payment.dto';
+import { FindOnePaymentDto } from './dto/find-one-payment.dto';
 import { ProcessPaymentDto } from './dto/process-payment.dto';
 import { UpdatePaymentDto } from './dto/update-payment.dto';
 import { WithdrawPaymentDto } from './dto/withdraw-payment.dto';
@@ -73,11 +75,11 @@ export class PaymentsController {
     @ApiOkResponse({ description: 'The found record', type: Payment })
     @ApiNotFoundResponse({ description: 'Record not found' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
-    async findOne(@Req() req: Request, @Param('id') id: string): Promise<Payment> {
+    async findOne(@Req() req: Request, @Param('id') id: string, @Query() params?: FindOnePaymentDto): Promise<Payment> {
         const userId = getUserId(req);
         const companyId = await this.service.getCompanyId(id);
         await this.service.requireAccessOrFail(userId, Action.Read, { companyId });
-        return await this.service.findOne(id);
+        return await this.service.findOne(id, params);
     }
 
     @Patch(':id/:version')
@@ -88,7 +90,7 @@ export class PaymentsController {
     @ApiNotFoundResponse({ description: 'Not found' })
     async update(
         @Req() req: Request,
-        @Param('id', ParseIntPipe) id: string,
+        @Param('id') id: string,
         @Param('version', ParseIntPipe) version: number,
         @Body() payload: UpdatePaymentDto,
     ): Promise<Payment> {
@@ -104,7 +106,7 @@ export class PaymentsController {
     @ApiNotFoundResponse({ description: 'Not found' })
     async remove(
         @Req() req: Request,
-        @Param('id', ParseIntPipe) id: string,
+        @Param('id') id: string,
         @Param('version', ParseIntPipe) version: number,
     ): Promise<Payment> {
         const userId = getUserId(req);
@@ -121,7 +123,7 @@ export class PaymentsController {
     @ApiBadRequestResponse({ description: 'Bad request' })
     async restore(
         @Req() req: Request,
-        @Param('id', ParseIntPipe) id: string,
+        @Param('id') id: string,
         @Param('version', ParseIntPipe) version: number,
     ): Promise<Payment> {
         const userId = getUserId(req);
@@ -138,11 +140,7 @@ export class PaymentsController {
     })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiBadRequestResponse({ description: 'Bad request' })
-    async process(
-        @Req() req: Request,
-        @Param('id', ParseIntPipe) id: string,
-        @Body() params: ProcessPaymentDto,
-    ): Promise<Payment> {
+    async process(@Req() req: Request, @Param('id') id: string, @Body() params: ProcessPaymentDto): Promise<Payment> {
         const userId = getUserId(req);
         return this.service.process(userId, id, params);
     }
@@ -157,11 +155,7 @@ export class PaymentsController {
     })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiBadRequestResponse({ description: 'Bad request' })
-    async withdraw(
-        @Req() req: Request,
-        @Param('id', ParseIntPipe) id: string,
-        @Body() params: WithdrawPaymentDto,
-    ): Promise<Payment> {
+    async withdraw(@Req() req: Request, @Param('id') id: string, @Body() params: WithdrawPaymentDto): Promise<Payment> {
         const userId = getUserId(req);
         return this.service.withdraw(userId, id, params);
     }

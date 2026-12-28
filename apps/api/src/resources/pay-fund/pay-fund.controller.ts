@@ -9,7 +9,6 @@ import {
     HttpStatus,
     Param,
     ParseBoolPipe,
-    ParseIntPipe,
     Patch,
     Post,
     Query,
@@ -54,39 +53,32 @@ export class PayFundController {
 
     @Get(':id')
     @UseGuards(AccessTokenGuard)
-    @ApiOkResponse({
-        description: 'The found records',
-        schema: { type: 'array', items: { $ref: getSchemaPath(PayFund) } },
-    })
+    @ApiOkResponse({ description: 'The found record', type: PayFund })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     async findOne(
-        @Param('id', ParseIntPipe) id: string,
-        @Query('relations', ParseBoolPipe) relations: boolean,
+        @Param('id') id: string,
+        @Query('relations', new ParseBoolPipe({ optional: true })) relations?: boolean,
     ): Promise<PayFund> {
-        return await this.service.findOne(id, relations);
+        return await this.service.findOne(id, !!relations);
     }
 
     @Patch(':id')
     @UseGuards(AccessTokenGuard)
-    @ApiOkResponse({ description: 'The found record', type: PayFund })
+    @ApiOkResponse({ description: 'The updated record', type: PayFund })
     @ApiNotFoundResponse({ description: 'Record not found' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
-    async update(
-        @Req() req: Request,
-        @Param('id', ParseIntPipe) id: string,
-        @Body() payload: UpdatePayFundDto,
-    ): Promise<PayFund> {
+    async update(@Req() req: Request, @Param('id') id: string, @Body() payload: UpdatePayFundDto): Promise<PayFund> {
         const userId = getUserId(req);
         return await this.service.update(userId, id, deepTransformToShortDate(payload));
     }
 
     @Delete(':id')
     @UseGuards(AccessTokenGuard)
-    @ApiOperation({ summary: 'Update a Pay Fund record' })
-    @ApiOkResponse({ description: 'The updated record', type: PayFund })
+    @ApiOperation({ summary: 'Soft delete a Pay Fund record' })
+    @ApiOkResponse({ description: 'The record has been successfully deleted', type: PayFund })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
-    async remove(@Req() req: Request, @Param('id', ParseIntPipe) id: string): Promise<PayFund> {
+    async remove(@Req() req: Request, @Param('id') id: string): Promise<PayFund> {
         const userId = getUserId(req);
         return await this.service.remove(userId, id);
     }

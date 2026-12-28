@@ -11,6 +11,7 @@ import { ClosePayPeriodDto } from './dto/close-pay-period.dto';
 import { CreatePayPeriodDto } from './dto/create-pay-period.dto';
 import { FindAllPayPeriodDto } from './dto/find-all-pay-period.dto';
 import { FindCurrentPayPeriodDto } from './dto/find-current-pay-period.dto';
+import { FindOnePayPeriodDto } from './dto/find-one-pay-period.dto';
 import { OpenPayPeriodDto } from './dto/open-pay-period.dto';
 import { UpdatePayPeriodDto } from './dto/update-pay-period.dto';
 import { defaultFieldList, PayPeriod } from './entities/pay-period.entity';
@@ -84,12 +85,12 @@ export class PayPeriodService extends BaseUserAccess {
         }
     }
 
-    async findOne(userId: string, id: string): Promise<PayPeriod> {
+    async findOne(userId: string, id: string, params?: FindOnePayPeriodDto): Promise<PayPeriod> {
         await this.requireAccessOrFail(userId, Action.Read, { resourceId: id });
         return await this.repository.findOneOrFail({
             where: { id },
-            relations: { company: true },
-            ...defaultFieldList,
+            relations: { company: params?.relations ?? true },
+            ...(params?.fullFieldList ? {} : defaultFieldList),
         });
     }
 

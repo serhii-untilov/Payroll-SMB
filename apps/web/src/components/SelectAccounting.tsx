@@ -19,7 +19,6 @@ export default function SelectAccounting(props: Props) {
                     label={t('Accounting')}
                     name="accountingId"
                     autoComplete="accountingId"
-                    type="number"
                     options={
                         data?.map((o) => {
                             return { label: o.name, value: o.id };

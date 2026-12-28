@@ -44,12 +44,27 @@ export default function useApp() {
 
     useEffect(() => {
         const initCompany = async () => {
-            // const companyId = +(localStorage.getItem('companyId') ?? 0);
             const companyId = localStorage.getItem('companyId');
-            const company =
-                user &&
-                (companyId ? (await api.companyFindOne(companyId)).data : (await api.companyFindLast()).data);
-            dispatch(setCompany(company));
+            if (!user) {
+                dispatch(setCompany(null));
+                return;
+            }
+            let currentCompany = null;
+            if (companyId) {
+                try {
+                    currentCompany = (await api.companyFindOne(companyId)).data;
+                } catch {
+                    localStorage.removeItem('companyId');
+                }
+            }
+            if (!currentCompany) {
+                try {
+                    currentCompany = (await api.companyFindLast()).data ?? null;
+                } catch {
+                    currentCompany = null;
+                }
+            }
+            dispatch(setCompany(currentCompany));
         };
         initCompany();
     }, [dispatch, user]);
@@ -75,28 +90,24 @@ export default function useApp() {
     }, [company]);
 
     useEffect(() => {
-        if (eventSource) {
-            // eventSource.onerror = function (event) {
-            //     setServerEvent(ServerEvent.COMMUNICATION_ERROR);
-            //     console.log(
-            //         `SSE: ${JSON.stringify(event, ['message', 'arguments', 'type', 'name'])}`,
-            //     );
-            // };
-            eventSource.onmessage = async (event) => {
-                if (event.data.includes('finished')) {
-                    invalidateQueries([
-                        Resource.Company,
-                        Resource.Department,
-                        Resource.PayPeriod,
-                        Resource.Position,
-                        Resource.Person,
-                        Resource.Task,
-                        Resource.Payment,
-                    ]);
-                }
-                dispatch(setServerEvent(event.data));
-            };
-        }
+        if (!eventSource) return;
+        eventSource.onmessage = async (event) => {
+            if (event.data.includes('finished')) {
+                invalidateQueries([
+                    Resource.Company,
+                    Resource.Department,
+                    Resource.PayPeriod,
+                    Resource.Position,
+                    Resource.Person,
+                    Resource.Task,
+                    Resource.Payment,
+                ]);
+            }
+            dispatch(setServerEvent(event.data));
+        };
+        return () => {
+            eventSource.close();
+        };
     }, [dispatch, eventSource, invalidateQueries]);
 
     return { theme };

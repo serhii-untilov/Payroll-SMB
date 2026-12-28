@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { RootState } from '../store';
-import { User } from '@repo/openapi';
+import { PublicUserDataDto as User } from '@repo/openapi';
 
 // Define a type for the slice state
 export interface UserState {

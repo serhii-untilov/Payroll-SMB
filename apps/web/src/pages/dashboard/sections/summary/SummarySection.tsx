@@ -1,6 +1,6 @@
 import { Box, Grid } from '@mui/material';
 import { blue } from '@mui/material/colors';
-import { CompanyEntity as Company, PayPeriod } from '@repo/openapi';
+import { CompanyReadDto as Company, PayPeriod } from '@repo/openapi';
 import CompanySummary from './CompanySummary';
 import WelcomeNewUser from './WelcomeNewUser';
 

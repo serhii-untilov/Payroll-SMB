@@ -4,7 +4,7 @@ import LastNameField from '@/components/LastNameField';
 import Toolbar from '@/components/layout/Toolbar';
 import SelectLanguage from '@/components/SelectLanguage';
 import useLocale from '@/hooks/context/useLocale';
-import { User } from '@repo/openapi';
+import { PublicUserDataDto as User } from '@repo/openapi';
 import { Grid } from '@mui/material';
 import { useEffect } from 'react';
 import useUserDetailsForm from './UserDetailsForm.hooks';

@@ -1,5 +1,5 @@
 import { api } from '@/api';
-import { CompanyEntity as Company, CreateCompanyDto, Resource, UpdateCompanyDto } from '@repo/openapi';
+import { CompanyReadDto as Company, CreateCompanyDto, IdDto, Resource, UpdateCompanyDto } from '@repo/openapi';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import useInvalidateQueries from '../useInvalidateQueries';
 
@@ -14,7 +14,7 @@ const useGetCompany = (companyId: string) => {
 const useCreateCompany = () => {
     const { invalidateQueries } = useInvalidateQueries();
     return useMutation({
-        mutationFn: async (dto: CreateCompanyDto): Promise<Company> => (await api.companyCreate(dto)).data,
+        mutationFn: async (dto: CreateCompanyDto): Promise<IdDto> => (await api.companyCreate(dto)).data,
         onSuccess: () => {
             invalidateQueries([Resource.Company, Resource.PayPeriod]);
         },
@@ -30,8 +30,9 @@ type UpdateCompany = {
 const useUpdateCompany = () => {
     const { invalidateQueries } = useInvalidateQueries();
     return useMutation({
-        mutationFn: async ({ id, version, dto }: UpdateCompany): Promise<Company> =>
-            (await api.companyUpdate(id, version, dto)).data,
+        mutationFn: async ({ id, version, dto }: UpdateCompany): Promise<void> => {
+            await api.companyUpdate(id, version, dto);
+        },
         onSuccess: () => {
             invalidateQueries([Resource.Company, Resource.PayPeriod, Resource.Position]);
         },
@@ -46,7 +47,9 @@ type RemoveCompany = {
 const useRemoveCompany = () => {
     const { invalidateQueries } = useInvalidateQueries();
     return useMutation({
-        mutationFn: async ({ id, version }: RemoveCompany) => (await api.companyRemove(id, version)).data,
+        mutationFn: async ({ id, version }: RemoveCompany): Promise<void> => {
+            await api.companyRemove(id, version);
+        },
         onSuccess: () => {
             invalidateQueries([
                 Resource.Company,

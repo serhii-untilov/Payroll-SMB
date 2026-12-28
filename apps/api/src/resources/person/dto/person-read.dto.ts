@@ -1,40 +1,39 @@
-import { ApiProperty } from '@nestjs/swagger';
-
 import { Gender } from '@/types';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsInt } from 'class-validator';
 
 export class PersonReadDto {
-    @ApiProperty()
+    @ApiProperty({ type: String })
     id: string;
 
-    @ApiProperty()
+    @ApiProperty({ type: String })
     firstName: string;
 
-    @ApiProperty()
+    @ApiProperty({ type: String })
     lastName: string;
 
-    @ApiProperty({ nullable: true })
+    @ApiPropertyOptional({ type: String, nullable: true })
     middleName: string | null;
 
-    @ApiProperty()
+    @ApiProperty({ type: String })
     fullName: string;
 
-    @ApiProperty({ nullable: true, type: String, format: 'date' })
+    @ApiPropertyOptional({ nullable: true, type: String, format: 'date' })
     birthDate: Date | null;
 
-    @ApiProperty({ nullable: true })
+    @ApiPropertyOptional({ type: String, nullable: true })
     taxId: string | null;
 
-    @ApiProperty({ enum: Gender, nullable: true })
+    @ApiPropertyOptional({ enum: Gender, enumName: 'Gender', nullable: true })
     gender: Gender | null;
 
-    @ApiProperty({ nullable: true })
+    @ApiPropertyOptional({ type: String, nullable: true })
     phone: string | null;
 
-    @ApiProperty({ nullable: true })
+    @ApiPropertyOptional({ type: String, nullable: true })
     email: string | null;
 
-    @ApiProperty()
+    @ApiProperty({ type: Number })
     @IsInt()
     version: number;
 }

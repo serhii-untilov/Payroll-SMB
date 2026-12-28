@@ -4,7 +4,7 @@ import { TabsContainer } from '@/components/layout/TabsContainer';
 import { AvatarBox } from '@/components/AvatarBox';
 import useLocale from '@/hooks/context/useLocale';
 import { useUserName } from '@/hooks/useUserName';
-import { User } from '@repo/openapi';
+import { PublicUserDataDto as User } from '@repo/openapi';
 import { useEffect } from 'react';
 import useUserForm from './UserForm.hooks';
 import { useTranslation } from 'react-i18next';

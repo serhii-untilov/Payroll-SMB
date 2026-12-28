@@ -13,6 +13,7 @@ import {
 } from '@nestjs/swagger';
 import { deepTransformToShortDate } from '@repo/shared';
 import { Request } from 'express';
+import { IdDto } from '../common/dto/id.dto';
 import { CreateMinWageDto } from './dto/create-min-wage.dto';
 import { UpdateMinWageDto } from './dto/update-min-wage.dto';
 import { MinWageService } from './min-wage.service';
@@ -27,12 +28,13 @@ export class MinWageController {
     @ApiOperation({ summary: 'Create a Min Wage record' })
     @ApiCreatedResponse({
         description: 'The record has been successfully created',
-        type: MinWage,
+        type: IdDto,
     })
     @ApiForbiddenResponse({ description: 'Forbidden' })
-    async create(@Req() req: Request, @Body() payload: CreateMinWageDto): Promise<string> {
+    async create(@Req() req: Request, @Body() payload: CreateMinWageDto): Promise<IdDto> {
         const userId = getUserId(req);
-        return await this.service.create(userId, deepTransformToShortDate(payload));
+        const id = await this.service.create(userId, deepTransformToShortDate(payload));
+        return { id };
     }
 
     @Get()
@@ -59,7 +61,7 @@ export class MinWageController {
     @Patch(':id/:version')
     @UseGuards(AccessTokenGuard)
     @ApiOperation({ summary: 'Update a Min Wage record' })
-    @ApiOkResponse({ description: 'The updated record', type: MinWage })
+    @ApiOkResponse({ description: 'The record has been successfully updated' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
     async update(
@@ -75,7 +77,7 @@ export class MinWageController {
     @Delete(':id/:version')
     @UseGuards(AccessTokenGuard)
     @ApiOperation({ summary: 'Soft delete a Min Wage record' })
-    @ApiOkResponse({ description: 'The record has been successfully deleted', type: MinWage })
+    @ApiOkResponse({ description: 'The record has been successfully deleted' })
     @ApiForbiddenResponse({ description: 'Forbidden' })
     @ApiNotFoundResponse({ description: 'Not found' })
     async remove(

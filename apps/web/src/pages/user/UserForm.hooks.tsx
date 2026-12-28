@@ -1,6 +1,6 @@
 import { TabComponent } from '@/components/layout/TabsContainer';
 import { useTranslation } from 'react-i18next';
-import { User } from '@repo/openapi';
+import { PublicUserDataDto as User } from '@repo/openapi';
 import { useMemo } from 'react';
 import UserCompanyTab from './tabs/companies/UserCompanyTab';
 import UserDetailsTab from './tabs/user/UserDetailsTab';

@@ -79,7 +79,7 @@ export class JobService extends BaseUserAccess {
         const [rows, total] = await qb.getManyAndCount();
 
         return {
-            items: rows.map(this.mapper.toListItemDto),
+            items: rows.map((row) => this.mapper.toListItemDto(row)),
             page: { page, limit, total },
         };
     }

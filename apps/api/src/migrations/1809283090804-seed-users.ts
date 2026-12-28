@@ -62,7 +62,7 @@ export class Seed1809283090804 implements MigrationInterface {
         const dataSource = queryRunner.connection;
         for (let n = 0; n < recordList.length; n++) {
             const { password, ...record } = langPipe(lang, recordList[n]);
-            record['password_hash'] = password ? bcrypt.hashSync(password, 10) : null;
+            record['passwordHash'] = password ? bcrypt.hashSync(password, 10) : null;
             await dataSource
                 .createQueryBuilder()
                 .insert()

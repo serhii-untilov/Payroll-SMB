@@ -1,4 +1,4 @@
-import { Controller, HttpCode, HttpStatus, Param, ParseIntPipe, Sse } from '@nestjs/common';
+import { Controller, HttpCode, HttpStatus, Param, Sse } from '@nestjs/common';
 import { ApiOkResponse } from '@nestjs/swagger';
 import { Observable } from 'rxjs';
 import { SseService } from './sse.service';
@@ -17,7 +17,7 @@ export class SseController {
         description: 'Server sent event',
         type: MessageEvent,
     })
-    getCompanyStream(@Param('companyId', ParseIntPipe) companyId: string): Observable<MessageEvent> {
+    getCompanyStream(@Param('companyId') companyId: string): Observable<MessageEvent> {
         // return this.service.companyEvents.get(companyId) || new Observable();
         return this.service.getObservable(companyId);
     }

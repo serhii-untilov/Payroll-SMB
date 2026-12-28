@@ -2,7 +2,7 @@ import ErrorDisplay from '@/components/ErrorDisplay';
 import { LoadingDisplay } from '@/components/LoadingDisplay';
 import { useGetPosition } from '@/hooks/queries/usePosition';
 import { usePositionHistoryLast } from '@/hooks/queries/usePositionHistory';
-import { CompanyEntity as Company, PayPeriod } from '@repo/openapi';
+import { CompanyReadDto as Company, PayPeriod } from '@repo/openapi';
 import PositionForm from './PositionForm';
 
 const EditPosition = ({

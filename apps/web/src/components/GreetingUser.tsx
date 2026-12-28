@@ -1,7 +1,7 @@
 import { Link } from '@/components/layout/Link';
 import { useUserFirstName } from '@/hooks/useUserName';
 import { getPartOfDay } from '@/utils/getPartOfDay';
-import { PublicUserDataDto, User } from '@repo/openapi';
+import { PublicUserDataDto } from '@repo/openapi';
 import { Typography } from '@mui/material';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -12,7 +12,7 @@ type Props = {
 
 const GreetingUser = ({ user }: Props) => {
     const { t } = useTranslation();
-    const userName = useUserFirstName((user ?? undefined) as User | undefined);
+    const userName = useUserFirstName(user ?? undefined);
     const hours = new Date().getHours();
     const partOfDay = useMemo(() => t(getPartOfDay(hours)), [hours, t]);
 

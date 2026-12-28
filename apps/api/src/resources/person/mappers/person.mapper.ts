@@ -24,7 +24,7 @@ export class PersonMapper extends BaseMapper<
             firstName: entity.firstName,
             lastName: entity.lastName,
             middleName: entity.middleName,
-            fullName: PersonMapper.buildFullName(entity.firstName, entity.lastName, entity.middleName),
+            fullName: PersonMapper.buildFullName(entity.lastName, entity.firstName, entity.middleName),
             birthDate: entity.birthDate,
             taxId: entity.taxId,
             gender: entity.gender,

@@ -19,7 +19,6 @@ export default function SelectLaw(props: Props) {
                     label={t('Law')}
                     name="lawId"
                     autoComplete="lawId"
-                    type="number"
                     options={
                         data.map((o) => {
                             return { label: o.name, value: o.id };
